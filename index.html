@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>بلدية العفرون | البوابة الرقمية الرسمية</title>
 
-  <!-- Arabic Editorial & UI Typography -->
+  <!-- Arabic Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -61,7 +61,6 @@
   </script>
 
   <style>
-    /* Hide all scrollbars across all browsers while preserving scroll functionality */
     * {
       box-sizing: border-box;
       -ms-overflow-style: none;
@@ -83,31 +82,19 @@
       color: #1E293B;
     }
 
-    /* Continuous Hero Background Zoom In / Zoom Out Animation */
     @keyframes heroZoomCycle {
-      0% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.1);
-      }
-      100% {
-        transform: scale(1);
-      }
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
     }
     .animate-hero-zoom {
       animation: heroZoomCycle 24s ease-in-out infinite;
       will-change: transform;
     }
 
-    /* Breaking News Continuous Ticker */
     @keyframes tickerSlideRTL {
-      0% {
-        transform: translateX(-100%);
-      }
-      100% {
-        transform: translateX(100%);
-      }
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
     }
     .animate-ticker-rtl {
       display: inline-flex;
@@ -118,16 +105,9 @@
       animation-play-state: paused;
     }
 
-    /* Smooth Editorial Entrance */
     @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .reveal-up {
       animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -136,9 +116,7 @@
 </head>
 <body class="bg-ivory-50 text-charcoal-800 antialiased selection:bg-forest-900 selection:text-gold-400">
 
-  <!-- ===================================================================== -->
-  <!-- 0. SECURE & RESPONSIVE AUTHENTICATION LOADING OVERLAY                  -->
-  <!-- ===================================================================== -->
+  <!-- AUTH LOADING OVERLAY -->
   <div id="auth-loading-overlay" class="fixed inset-0 z-[130] hidden items-center justify-center p-4 bg-forest-950/85 backdrop-blur-md transition-opacity duration-300">
     <div class="w-full max-w-sm rounded-3xl bg-forest-900 border border-gold-500/35 p-7 sm:p-8 text-center space-y-4 shadow-2xl reveal-up">
       <div id="auth-loader-icon-wrap" class="relative w-16 h-16 mx-auto flex items-center justify-center">
@@ -157,9 +135,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 1. FIRST-VISIT LIGHT MODERN ANNOUNCEMENT DIALOG (3s COUNTDOWN)        -->
-  <!-- ===================================================================== -->
+  <!-- URGENT ANNOUNCEMENT DIALOG -->
   <div id="urgent-announcement-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-3 sm:p-6 bg-forest-950/65 backdrop-blur-sm">
     <div class="w-full max-w-xl rounded-3xl bg-ivory-100 border border-ivory-300 shadow-2xl overflow-hidden reveal-up">
       <div class="px-5 py-4 bg-white border-b border-ivory-200 flex items-center justify-between gap-3">
@@ -200,9 +176,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 2. GLOBAL SEARCH OVERLAY (CTRL + K)                                   -->
-  <!-- ===================================================================== -->
+  <!-- GLOBAL SEARCH OVERLAY -->
   <div id="global-search-modal" class="fixed inset-0 z-[95] hidden items-start justify-center pt-14 sm:pt-24 p-3 bg-forest-950/75 backdrop-blur-md">
     <div class="w-full max-w-2xl rounded-3xl bg-white border border-ivory-300 shadow-2xl overflow-hidden">
       <div class="p-4 border-b border-ivory-200 flex items-center gap-3">
@@ -211,7 +185,7 @@
           type="text"
           id="global-search-input"
           oninput="handleGlobalSearchInput(this.value)"
-          placeholder="ابحث في الأخبار، المجالات البلدية، عروض التوظيف، أو الخدمات..."
+          placeholder="ابحث في الأخبار، المجالات، عروض التوظيف..."
           class="w-full bg-transparent text-sm sm:text-base text-charcoal-900 focus:outline-none"
         />
         <button type="button" onclick="closeSearchOverlay()" class="px-3 py-1.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-xs font-bold text-charcoal-700">
@@ -219,14 +193,12 @@
         </button>
       </div>
       <div id="global-search-results" class="max-h-96 overflow-y-auto p-4 space-y-2 text-sm">
-        <p class="text-xs text-charcoal-500 text-center py-6">اكتب كلمة للبحث الفوري في محتويات البوابة الرقمية لبلدية العفرون</p>
+        <p class="text-xs text-charcoal-500 text-center py-6">اكتب كلمة للبحث الفوري في محتويات البوابة الرسمية لبلدية العفرون</p>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 3. JOB APPLICATION CV UPLOAD MODAL (AUTHENTICATED CITIZENS ONLY)      -->
-  <!-- ===================================================================== -->
+  <!-- JOB APPLICATION MODAL -->
   <div id="job-apply-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-3 sm:p-6 bg-forest-950/75 backdrop-blur-md">
     <div class="w-full max-w-lg rounded-3xl bg-white border border-ivory-300 shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-forest-900 text-white flex items-center justify-between">
@@ -249,8 +221,8 @@
           <input type="tel" id="job-apply-phone" required placeholder="05XX XX XX XX" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-forest-900" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-charcoal-800 mb-1">رفع ملف السيرة الذاتية (PDF / DOC / DOCX) *</label>
-          <input type="file" id="job-apply-cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required class="w-full px-3 py-2.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs" />
+          <label class="block text-xs font-bold text-charcoal-800 mb-1">رفع ملف السيرة الذاتية (PDF / DOC) *</label>
+          <input type="file" id="job-apply-cv" accept=".pdf,.doc,.docx" required class="w-full px-3 py-2.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs" />
           <p class="text-[11px] text-charcoal-500 mt-1">الحد الأقصى لحجم الملف المرفق: 700 كيلوبايت.</p>
         </div>
         <div class="pt-2 flex items-center justify-end gap-2">
@@ -263,26 +235,19 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 4. ROOT APPLICATION MOUNT POINT                                       -->
-  <!-- ===================================================================== -->
+  <!-- ROOT MOUNT POINT -->
   <div id="portal-root" class="min-h-screen w-full flex flex-col"></div>
 
-  <!-- ===================================================================== -->
-  <!-- 5. TOAST NOTIFICATION CONTAINER                                       -->
-  <!-- ===================================================================== -->
+  <!-- TOAST CONTAINER -->
   <div id="toast-container" class="fixed bottom-4 left-4 z-[140] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ===================================================================== -->
-  <!-- 6. FIREBASE & COMPLETE PORTAL ENGINE                                  -->
-  <!-- ===================================================================== -->
+  <!-- SCRIPT ENGINE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getFirestore,
       collection,
       doc,
-      getDoc,
       setDoc,
       addDoc,
       updateDoc,
@@ -295,8 +260,7 @@
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
       updateProfile,
-      signOut,
-      onAuthStateChanged
+      signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
@@ -318,7 +282,6 @@
       console.warn("Firebase Init Notice:", e);
     }
 
-    // Helper to prevent hanging on any remote Firebase promises
     function withTimeout(promise, ms = 2200) {
       return Promise.race([
         promise,
@@ -327,296 +290,69 @@
     }
 
     // =========================================================================
-    // DEFAULT EDITORIAL DATA
-    // =========================================================================
-    const DEFAULT_SECTORS = [
-      {
-        id: 'sport',
-        slug: 'sport',
-        titleAr: 'الرياضة والشباب',
-        icon: 'trophy',
-        shortAr: 'تأهيل الملاعب الجوارية ودعم الجمعيات الرياضية والشبانية.',
-        descAr: 'تعمل مديرية الرياضة والشباب ببلدية العفرون على صيانة المركبات الرياضية، إنجاز الملاعب الجوارية المعشوشبة اصطناعياً، ومرافقة النوادي والجمعيات الشبانية في مختلف التظاهرات المحلية والولائية.',
-        projects: [
-          { title: 'إعادة تهيئة الملعب البلدي وتعشيب الأرضية', status: 'قيد الإنجاز - 78%', date: '2026' },
-          { title: 'إنجاز 4 ملاعب جوارية بالأحياء السكنية الجديدة', status: 'مكتمل', date: '2026' }
-        ],
-        timeline: [
-          { phase: 'المرحلة الأولى', detail: 'مسح شامل للمرافق الشبانية وتحديد الأولويات' },
-          { phase: 'المرحلة الثانية', detail: 'توزيع الإعانات البلدية على النوادي الرياضية المعتمدة' },
-          { phase: 'المرحلة الثالثة', detail: 'إطلاق الدورات الرياضية الصيفية والمنافسات الجوارية' }
-        ]
-      },
-      {
-        id: 'culture',
-        slug: 'culture',
-        titleAr: 'الثقافة والفنون',
-        icon: 'book-open',
-        shortAr: 'تنشيط المكتبة البلدية، المسرح، والتظاهرات التراثية.',
-        descAr: 'يسهر قطاع الثقافة على ترقية الفعل الثقافي والفني بمدينة العفرون من خلال تحديث رصيد المكتبة البلدية، تنظيم المعارض الفكرية والفنية، وإحياء المناسبات الوطنية والتاريخية.',
-        projects: [
-          { title: 'رقمنة رصيد المكتبة البلدية وتجهيز قاعة المطالعة', status: 'مكتمل', date: '2026' },
-          { title: 'تأهيل قاعة العروض الثقافية بالمركز الحضري', status: 'قيد الإنجاز - 60%', date: '2026' }
-        ],
-        timeline: [
-          { phase: 'البرنامج الفصلي', detail: 'ورشات القراءة والرسم لفائدة تلاميذ المؤسسات التربوية' },
-          { phase: 'المهرجان المحلي', detail: 'الأيام الثقافية والتراثية لمدينة العفرون' }
-        ]
-      },
-      {
-        id: 'projects',
-        slug: 'projects',
-        titleAr: 'المشاريع والأشغال',
-        icon: 'hard-hat',
-        shortAr: 'تعبيد الطرقات، تجديد شبكات المياه، والإنارة العمومية.',
-        descAr: 'تشرف مصلحة الأشغال العمومية والتجهيز على متابعة البرامج التنموية البلدية والقطاعية، لا سيما فك العزلة عن الأحياء، تجديد قنوات الصرف الصحي والمياه الصالحة للشرب، وتعميم الإنارة بتقنية LED.',
-        projects: [
-          { title: 'تعبيد وتهيئة المحاور الطرقية لوسط المدينة', status: 'قيد الإنجاز - 85%', date: '2026' },
-          { title: 'تجديد شبكة الإنارة العمومية بمصابيح LED اقتصادية', status: 'قيد الإنجاز - 70%', date: '2026' }
-        ],
-        timeline: [
-          { phase: 'الدراسات التقنية', detail: 'إعداد دفاتر الشروط والمصادقة عليها' },
-          { phase: 'التنفيذ الميداني', detail: 'متابعة أسبوعية لورشات الإنجاز واحترام الآجال' }
-        ]
-      },
-      {
-        id: 'urbanism',
-        slug: 'urbanism',
-        titleAr: 'العمران والتهيئة',
-        icon: 'building-2',
-        shortAr: 'دراسة رخص البناء، التهيئة الحضرية، والمساحات الخضراء.',
-        descAr: 'تتولى مديرية العمران والتهيئة الحضرية تنظيم النسيج العمراني للبلدية، دراسة ملفات رخص البناء والتجزئة، حماية العقار العمومي، وتوسيع المساحات الخضراء والحدائق العائلية.',
-        projects: [
-          { title: 'تهيئة الحديقة الحضرية المركزية وفضاءات العائلات', status: 'قيد الإنجاز - 65%', date: '2026' },
-          { title: 'مخطط عصرنة الواجهات والأرصفة بالشارع الرئيسي', status: 'مكتمل', date: '2026' }
-        ],
-        timeline: [
-          { phase: 'الشباك الوحيد', detail: 'معالجة إلكترونية لملفات التعمير ورخص البناء' },
-          { phase: 'التشجير الحضري', detail: 'غرس 2500 شجيرة تزيينية عبر الأحياء' }
-        ]
-      },
-      {
-        id: 'commerce',
-        slug: 'commerce',
-        titleAr: 'التجارة والأسواق',
-        icon: 'store',
-        shortAr: 'تنظيم الأسواق الجوارية ومراقبة شروط النظافة التجارية.',
-        descAr: 'يعمل قسم التجارة والأسواق على تنظيم الفضاءات التجارية الجوارية، تأطير الأسواق الأسبوعية واليومية، وضمان شروط النظافة والصحة بالتنسيق مع المصالح المختصة.',
-        projects: [
-          { title: 'عصرنة السوق الجواري المغطى وتهيئة مداخله', status: 'مكتمل', date: '2026' },
-          { title: 'إنجاز فضاءات تجارية منظمة للشباب المقاول', status: 'قيد الدراسة', date: '2026' }
-        ],
-        timeline: [
-          { phase: 'التنظيم الدوري', detail: 'مراقبة استغلال الأرصفة وتنظيم النشاط التجاري' },
-          { phase: 'الأسواق الجوارية', detail: 'توفير فضاءات عرض نظيفة ومجهزة للتجار والمواطنين' }
-        ]
-      },
-      {
-        id: 'health',
-        slug: 'health',
-        titleAr: 'الصحة والنظافة',
-        icon: 'heart-pulse',
-        shortAr: 'النظافة الحضرية، الوقاية الصحية، وحماية البيئة.',
-        descAr: 'يسهر مكتب النظافة والوقاية الصحية على رفع النفايات المنزلية وفق مخطط زمني دقيق، تنفيذ حملات التعقيم ومكافحة النواقل، ومراقبة المؤسسات المستقبلة للجمهور.',
-        projects: [
-          { title: 'تدعيم حظيرة النظافة بشاحنات ضاغطة وحاويات حديثة', status: 'مكتمل', date: '2026' },
-          { title: 'حملة التشجير وتنظيف المحيط عبر كافة أحياء البلدية', status: 'مستمر', date: '2026' }
-        ],
-        timeline: [
-          { phase: 'الرفع اليومي', detail: 'دوريتان صباحية ومسائية لرفع النفايات عبر القطاعات' },
-          { phase: 'الوقاية الصحية', detail: 'خرجات ميدانية أسبوعية لمراقبة جودة المياه والمحلات' }
-        ]
-      }
-    ];
-
-    const DEFAULT_NEWS = [
-      {
-        id: 'news-1',
-        slug: 'road-modernization-elaffroun',
-        sectorSlug: 'projects',
-        category: 'المشاريع والأشغال',
-        date: '2026-12-08',
-        titleAr: 'انطلاق الشطر الثاني من أشغال تهيئة وتعبيد الطرقات الحضرية بوسط مدينة العفرون',
-        excerptAr: 'باشرت المصالح التقنية لبلدية العفرون أشغال إعادة الاعتبار للمحاور الطرقية الرئيسية والأرصفة وفق معايير تقنية حديثة تضمن انسيابية حركة المرور.',
-        imageUrl: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjw-qBCEAUlpmvSPnbd_kh9cGuTAEbKU-W4vGpCMCEKzv2Ju5tEcw-E079ZmxB9MkrQDlIJPNWNhsXp9UdSxrrMAFZYOv49q1LNqDz-JCDTN0nVrrAsxmGn8VGO4GfBbk7_BlBGfu_yNNpjGax8pBhTEhT_GCM2mCbaUhsU2QhB9SjZCLitOJJHX8ywdEA/s1672/1000067976.png',
-        contentAr: [
-          'في إطار البرنامج التنموي المسطر لتحسين الإطار المعيشي للمواطنين وعصرنة شبكة الطرقات الحضرية، انطلقت صبيحة اليوم أشغال الشطر الثاني من عملية تهيئة وتعبيد الطرقات الرئيسية والفرعية بوسط مدينة العفرون.',
-          'وتشمل العملية تجديد طبقة السير بالخرسانة الزفتية، إعادة تهيئة الأرصفة وتزويدها بممرات خاصة بذوي الهمم، فضلاً عن تحديث شبكة تصريف مياه الأمطار والإنارة العمومية بتقنية LED.',
-          'وأكدت مصالح البلدية أن فرق المتابعة التقنية تسهر يومياً على مراقبة جودة الإنجاز واحترام الآجال التعاقدية المحددة لتسليم المشروع في أقرب وقت ممكن.'
-        ]
-      },
-      {
-        id: 'news-2',
-        slug: 'youth-sports-facilities-upgrade',
-        sectorSlug: 'sport',
-        category: 'الرياضة والشباب',
-        date: '2026-12-05',
-        titleAr: 'تجهيز أربعة ملاعب جوارية جديدة بالعشب الاصطناعي لفائدة شباب أحياء العفرون',
-        excerptAr: 'تعزيز البنية التحتية الرياضية بالبلدية من خلال استلام ملاعب جوارية مجهزة بالإنارة الليلية والسياج الوقائي.',
-        imageUrl: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgGu-9q3ZzEtlpOzsh-vxqUXcRTUYCm63kM8UpXF1GbuUY96nDTdp3v8aK1hIuof3WSDOiDvbTjdfMc-dLGgF1rrdRX3bkwpkbWrxpcSAU78is7OGZo1nd8FHcYQypz_pSiO8lvzDR3fGxliNcphCLxbLnByQOVu3wgsBLgQIeYoqaaOXS2DcY-0J3Lza0/s1672/1000067948.png',
-        contentAr: [
-          'تواصلاً لمجهودات المجلس الشعبي البلدي في دعم الحركة الرياضية والشبانية، تم استلام أربعة ملاعب جوارية جديدة موزعة عبر التجمعات السكنية الكبرى ببلدية العفرون.',
-          'وتتوفر هذه المرافق على أرضيات معشوشبة اصطناعياً من الجيل الحديث وأنظمة إنارة تسمح بممارسة الرياضة في الفترة المسائية تحت إشراف الجمعيات الرياضية المحلية.'
-        ]
-      },
-      {
-        id: 'news-3',
-        slug: 'clean-city-campaign-affroun',
-        sectorSlug: 'health',
-        category: 'الصحة والنظافة',
-        date: '2026-12-02',
-        titleAr: 'حملة واسعة للنظافة والتشجير عبر الأحياء السكنية والمؤسسات التربوية بالبلدية',
-        excerptAr: 'مشاركة واسعة لعمال النظافة، الجمعيات البيئية، والمواطنين في تهيئة المساحات الخضراء وغرس الأشجار.',
-        imageUrl: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjw-qBCEAUlpmvSPnbd_kh9cGuTAEbKU-W4vGpCMCEKzv2Ju5tEcw-E079ZmxB9MkrQDlIJPNWNhsXp9UdSxrrMAFZYOv49q1LNqDz-JCDTN0nVrrAsxmGn8VGO4GfBbk7_BlBGfu_yNNpjGax8pBhTEhT_GCM2mCbaUhsU2QhB9SjZCLitOJJHX8ywdEA/s1672/1000067976.png',
-        contentAr: [
-          'نظمت بلدية العفرون نهاية الأسبوع حملة كبرى للنظافة وتقليم الأشجار وتهيئة المساحات الخضراء شملت مختلف الأحياء السكنية ومحيط المؤسسات التربوية.',
-          'وتم خلال هذه الحملة تسخير كافة الإمكانيات المادية والبشرية لحضيرة البلدية مع وضع حاويات جديدة لفرز النفايات.'
-        ]
-      }
-    ];
-
-    const DEFAULT_JOBS = [
-      {
-        id: 'job-1',
-        titleAr: 'مهندس دولة في الأشغال العمومية',
-        department: 'مديرية المشاريع والأشغال',
-        contractType: 'مسابقة على أساس الشهادة',
-        positions: 2,
-        deadline: '2026-12-30',
-        requirementsAr: 'شهادة مهندس دولة أو ماستر في الأشغال العمومية أو الهندسة المدنية.'
-      },
-      {
-        id: 'job-2',
-        titleAr: 'متصرف إداري (تسيير الموارد البشرية والرقمنة)',
-        department: 'الأمانة العامة للبلدية',
-        contractType: 'مسابقة على أساس الشهادة',
-        positions: 3,
-        deadline: '2026-12-28',
-        requirementsAr: 'شهادة ليسانس في العلوم الإدارية، الحقوق، أو الإعلام الآلي.'
-      }
-    ];
-
-    const DEFAULT_SUGGESTIONS = [
-      {
-        id: 'sug-1',
-        titleAr: 'تخصيص مسار آمن للدراجات الهوائية بمحاذاة الحديقة الحضرية',
-        serviceCategory: 'العمران والتهيئة',
-        detailsAr: 'نقترح تهيئة ممر مخصص للدراجات الهوائية لتشجيع النقل النظيف والرياضة الصباحية للعائلات والشباب.',
-        citizenName: 'كريم بن عيسى',
-        votes: 42,
-        voters: {},
-        published: true,
-        status: 'معتمد ومنشور'
-      },
-      {
-        id: 'sug-2',
-        titleAr: 'توسيع ساعات فتح المكتبة البلدية خلال فترة الامتحانات',
-        serviceCategory: 'الثقافة والفنون',
-        detailsAr: 'تمديد توقيت الدراسة بالمكتبة البلدية إلى غاية الساعة السابعة مساءً لتمكين الطلبة الجامعيين وتلاميذ البكالوريا من المراجعة.',
-        citizenName: 'سارة منصوري',
-        votes: 58,
-        voters: {},
-        published: true,
-        status: 'معتمد ومنشور'
-      }
-    ];
-
-    // =========================================================================
-    // CITIZEN LOCAL STORE HELPERS (ZERO-FAILURE LOCAL ENGINE)
+    // LOCAL STORAGE HELPERS
     // =========================================================================
     function getStoredCitizens() {
-      try {
-        return JSON.parse(localStorage.getItem('affroun_citizens_db') || '[]');
-      } catch (e) {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem('affroun_citizens_db') || '[]'); }
+      catch (e) { return []; }
     }
-
     function saveStoredCitizens(list) {
-      try {
-        localStorage.setItem('affroun_citizens_db', JSON.stringify(list));
-      } catch (e) {}
+      try { localStorage.setItem('affroun_citizens_db', JSON.stringify(list)); }
+      catch (e) {}
     }
-
     function getLocalList(key) {
-      try {
-        return JSON.parse(localStorage.getItem(key) || '[]');
-      } catch (e) {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(key) || '[]'); }
+      catch (e) { return []; }
     }
-
     function saveLocalList(key, list) {
-      try {
-        localStorage.setItem(key, JSON.stringify(list));
-      } catch (e) {}
+      try { localStorage.setItem(key, JSON.stringify(list)); }
+      catch (e) {}
     }
 
     // =========================================================================
-    // CENTRAL APPLICATION STATE
+    // CENTRAL APPLICATION STATE (NO DEFAULT CONTENT INITIALLY)
     // =========================================================================
+    const now = new Date();
     const state = {
       route: normalizePath(window.location.pathname),
       mobileMenuOpen: false,
       user: null,
       userProfile: null,
-      authMode: 'login', // 'login' | 'register'
+      authMode: 'login',
       citizenTab: 'bookings', // 'bookings' | 'complaints' | 'history'
 
-      // Active filters
       newsSectorFilter: 'all',
       selectedArticleSlug: null,
 
-      // Site Settings & Live Content
+      // Calendar state for appointments
+      calendarYear: now.getFullYear(),
+      calendarMonth: now.getMonth(),
+      selectedBookingDate: '',
+
       settings: {
         logoUrl: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjH_Rz4fiJV9tTmZr_MpZcT66rcn91FyAhB8081psREraqU0C9rorG7S08qunoImDOB7PhyIYe03_UUIsCvkItSj5fJNMqPQFlP7zNGyaRGljJ17Tx1PjyW8xMOXdhmkbh-F4yPJ4dP1ObUupNdik7Zry5YRCiv2XXnWoBGvHjroHFlHLBcVPWfCBhY2eY/s1254/1000067978.png",
         heroBgUrl: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjw-qBCEAUlpmvSPnbd_kh9cGuTAEbKU-W4vGpCMCEKzv2Ju5tEcw-E079ZmxB9MkrQDlIJPNWNhsXp9UdSxrrMAFZYOv49q1LNqDz-JCDTN0nVrrAsxmGn8VGO4GfBbk7_BlBGfu_yNNpjGax8pBhTEhT_GCM2mCbaUhsU2QhB9SjZCLitOJJHX8ywdEA/s1672/1000067976.png",
-        heroTitleAr: 'نحو مدينة عصرية، خدمات رقمية متكاملة وتنمية مستدامة',
-        heroDescAr: 'البوابة الرقمية الرسمية لبلدية العفرون — فضاء تفاعلي شفاف لمتابعة المشاريع التنموية، الأخبار الرسمية، التبليغ الحضري، وحجز المواعيد الإدارية عن بُعد.',
+        heroTitleAr: 'البوابة الرقمية الرسمية لبلدية العفرون',
+        heroDescAr: 'فضاء رقمي تفاعلي لتقريب الإدارة من المواطن، متابعة المشاريع الحضرية، وإيداع الملفات وحجز المواعيد عن بُعد.',
         contactAddress: 'وسط مدينة العفرون، ولاية البليدة',
         contactPhone: '025 32 10 00',
         contactEmail: 'contact@apc-elaffroun.dz',
         workingHours: 'الأحد - الخميس: 08:00 - 16:30',
-        tickerItemsAr: [
-          'انطلاق أشغال تهيئة وتعبيد المحاور الطرقية الرئيسية بوسط مدينة العفرون',
-          'فتح باب التسجيل الإلكتروني للاستفادة من المرافق الرياضية والثقافية البلدية',
-          'تحديث مواقيت استقبال المواطنين بمصلحة الحالة المدنية والتعمير'
-        ],
-        stats: [
-          { value: 24, suffix: '/7', labelAr: 'خدمات رقمية متاحة للمواطن' },
-          { value: 38, suffix: '+', labelAr: 'مشروعاً تنموياً قيد الإنجاز' },
-          { value: 6, suffix: '', labelAr: 'قطاعات بلدية متخصصة' },
-          { value: 98, suffix: '%', labelAr: 'نسبة رقمنة الشباك الإداري' }
-        ],
-        allowedWeekdays: [0, 2, 4],
-        allowedDates: [],
-        weeklyBookingQuota: 15
+        tickerItemsAr: [],
+        stats: [],
+        allowedDates: [], // e.g. ['2026-12-16', '2026-12-20']
+        allowedWeekdays: [], // e.g. [0, 2] (الأحد، الثلاثاء)
+        dailySlotsLimit: 5 // أقصى عدد مواعيد في اليوم الواحد
       },
 
-      announcement: {
-        active: true,
-        badgeAr: 'بلاغ بلدي مستعجل',
-        titleAr: 'تحديث مواقيت استقبال المواطنين بمقر البلدية والملحقات الإدارية',
-        bodyAr: 'تُنهي مصالح بلدية العفرون إلى علم كافة المواطنين أنه تم تخصيص أيام الأحد، الثلاثاء، والخميس للاستقبال الإداري المباشر وفق الحجز المسبق عبر البوابة الرقمية.',
-        linkUrl: '/citizen',
-        imageUrl: ''
-      },
+      announcement: null,
+      poll: null,
 
-      sectors: DEFAULT_SECTORS,
-      news: DEFAULT_NEWS,
-      jobs: DEFAULT_JOBS,
-      suggestions: DEFAULT_SUGGESTIONS,
-
-      poll: {
-        id: 'poll-2026-q4',
-        questionAr: 'ما هي الأولوية التنموية التي تقترحون التركيز عليها خلال الثلاثي القادم في بلدية العفرون؟',
-        options: [
-          { id: 'opt1', labelAr: 'توسيع المساحات الخضراء والحدائق العائلية', votes: 34 },
-          { id: 'opt2', labelAr: 'تعبيد الطرقات الفرعية وتعزيز الإنارة العمومية', votes: 51 },
-          { id: 'opt3', labelAr: 'إنجاز مرافق رياضية وثقافية جوارية للشباب', votes: 29 }
-        ],
-        voters: {}
-      },
+      // Strictly empty initially until loaded from Admin/DB
+      sectors: [],
+      news: [],
+      jobs: [],
+      suggestions: [],
 
       myAppointments: [],
       myComplaints: [],
@@ -647,9 +383,7 @@
       }
     } catch (e) {}
 
-    // =========================================================================
-    // NAVIGATION ENGINE
-    // =========================================================================
+    // Navigation
     window.navigateTo = function(path, articleSlug = null) {
       state.route = path;
       state.selectedArticleSlug = articleSlug;
@@ -674,9 +408,6 @@
       renderPortal();
     });
 
-    // =========================================================================
-    // TOAST NOTIFICATION HELPER
-    // =========================================================================
     window.showToast = function(message, type = 'success') {
       const container = document.getElementById('toast-container');
       if (!container) return;
@@ -687,55 +418,22 @@
       el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2.5 reveal-up ${theme}`;
       el.innerHTML = `<span class="w-2 h-2 rounded-full bg-gold-400 shrink-0"></span><span>${message}</span>`;
       container.appendChild(el);
-      setTimeout(() => el.remove(), 4200);
+      setTimeout(() => el.remove(), 4500);
     };
 
-    // =========================================================================
-    // AUTHENTICATION LOADER WITH FAIL-SAFE AUTO-CLEAR
-    // =========================================================================
     let authLoaderSafetyTimer = null;
-
     window.showAuthLoader = function(title, sub) {
       if (authLoaderSafetyTimer) clearTimeout(authLoaderSafetyTimer);
-      // Guarantee screen is never stuck for more than 3.5s
-      authLoaderSafetyTimer = setTimeout(() => {
-        hideAuthLoader();
-      }, 3500);
+      authLoaderSafetyTimer = setTimeout(() => { hideAuthLoader(); }, 3500);
 
       const overlay = document.getElementById('auth-loading-overlay');
       const t = document.getElementById('auth-loader-title');
       const s = document.getElementById('auth-loader-sub');
-      const iconWrap = document.getElementById('auth-loader-icon-wrap');
       if (overlay) {
-        if (t) t.textContent = title || 'جاري التحقق من بيانات الدخول...';
-        if (s) s.textContent = sub || 'يرجى الانتظار لحظات لفتح فضائك الخاص';
-        if (iconWrap) {
-          iconWrap.innerHTML = `
-            <div class="w-16 h-16 rounded-full border-4 border-gold-500/25 border-t-gold-400 animate-spin"></div>
-            <div class="absolute w-8 h-8 rounded-full bg-emerald-600/30 flex items-center justify-center">
-              <span class="w-3 h-3 rounded-full bg-gold-400 animate-pulse"></span>
-            </div>
-          `;
-        }
+        if (t) t.textContent = title || 'جاري التحقق...';
+        if (s) s.textContent = sub || 'يرجى الانتظار لحظات';
         overlay.classList.remove('hidden');
         overlay.classList.add('flex');
-      }
-    };
-
-    window.showAuthSuccessState = function(title, sub) {
-      const t = document.getElementById('auth-loader-title');
-      const s = document.getElementById('auth-loader-sub');
-      const iconWrap = document.getElementById('auth-loader-icon-wrap');
-      if (t) t.textContent = title || 'تم تسجيل الدخول بنجاح!';
-      if (s) s.textContent = sub || 'مرحباً بك، يتم توجيهك إلى فضاء المواطن...';
-      if (iconWrap) {
-        iconWrap.innerHTML = `
-          <div class="w-16 h-16 rounded-full bg-emerald-600/25 border-2 border-emerald-400 flex items-center justify-center text-emerald-400 shadow-xl scale-110 transition-transform">
-            <svg class="w-8 h-8 text-emerald-400 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
-            </svg>
-          </div>
-        `;
       }
     };
 
@@ -748,9 +446,6 @@
       }
     };
 
-    // =========================================================================
-    // AUTOMATIC IMAGE COMPRESSION VIA HTML5 CANVAS
-    // =========================================================================
     window.compressImageFile = function(file, maxWidth = 900, quality = 0.68) {
       return new Promise((resolve, reject) => {
         if (!file || !file.type.startsWith('image/')) {
@@ -772,8 +467,7 @@
             canvas.height = height;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
-            const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
-            resolve(compressedDataUrl);
+            resolve(canvas.toDataURL('image/jpeg', quality));
           };
           img.onerror = () => reject(new Error('تعذر معالجة الصورة'));
           img.src = event.target.result;
@@ -791,13 +485,10 @@
         state.reportCompressedImage = compressed;
         const preview = document.getElementById('report-image-preview');
         const statusEl = document.getElementById('report-image-status');
-        if (preview) {
-          preview.src = compressed;
-          preview.classList.remove('hidden');
-        }
+        if (preview) { preview.src = compressed; preview.classList.remove('hidden'); }
         if (statusEl) {
           const kb = Math.round((compressed.length * 3) / 4 / 1024);
-          statusEl.textContent = `تم ضغط الصورة تلقائياً بنجاح (${kb} كيلوبايت)`;
+          statusEl.textContent = `تم ضغط الصورة تلقائياً (${kb} كيلوبايت)`;
         }
       } catch (err) {
         showToast(err.message, 'error');
@@ -812,10 +503,7 @@
         state.complaintCompressedImage = compressed;
         const preview = document.getElementById('complaint-image-preview');
         const statusEl = document.getElementById('complaint-image-status');
-        if (preview) {
-          preview.src = compressed;
-          preview.classList.remove('hidden');
-        }
+        if (preview) { preview.src = compressed; preview.classList.remove('hidden'); }
         if (statusEl) {
           const kb = Math.round((compressed.length * 3) / 4 / 1024);
           statusEl.textContent = `تم ضغط الصورة تلقائياً (${kb} كيلوبايت)`;
@@ -825,12 +513,10 @@
       }
     };
 
-    // =========================================================================
-    // URGENT ANNOUNCEMENT MODAL
-    // =========================================================================
+    // Announcement Dialog logic
     let announcementShownOnce = false;
     function triggerUrgentAnnouncementIfNeeded() {
-      if (announcementShownOnce || !state.announcement?.active) return;
+      if (announcementShownOnce || !state.announcement?.active || !state.announcement?.titleAr) return;
       announcementShownOnce = true;
 
       const modal = document.getElementById('urgent-announcement-modal');
@@ -876,10 +562,7 @@
 
     window.closeUrgentAnnouncement = function() {
       const modal = document.getElementById('urgent-announcement-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
+      if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
     };
 
     window.navigateFromAnnouncement = function() {
@@ -888,9 +571,7 @@
       navigateTo(target.startsWith('/') ? target : '/citizen');
     };
 
-    // =========================================================================
-    // GLOBAL SEARCH OVERLAY
-    // =========================================================================
+    // Global Search
     window.openSearchOverlay = function() {
       const modal = document.getElementById('global-search-modal');
       const input = document.getElementById('global-search-input');
@@ -919,23 +600,23 @@
       const box = document.getElementById('global-search-results');
       const q = query.trim().toLowerCase();
       if (!q) {
-        box.innerHTML = `<p class="text-xs text-charcoal-500 text-center py-6">اكتب كلمة للبحث الفوري في محتويات البوابة الرقمية لبلدية العفرون</p>`;
+        box.innerHTML = `<p class="text-xs text-charcoal-500 text-center py-6">اكتب كلمة للبحث الفوري في محتويات البوابة الرسمية لبلدية العفرون</p>`;
         return;
       }
 
       const results = [];
       state.news.forEach(n => {
-        if ((n.titleAr + ' ' + n.excerptAr).toLowerCase().includes(q)) {
+        if ((n.titleAr + ' ' + (n.excerptAr || '')).toLowerCase().includes(q)) {
           results.push({ type: 'خبر رسمي', title: n.titleAr, action: `closeSearchOverlay(); navigateTo('/news', '${n.slug}')` });
         }
       });
       state.sectors.forEach(s => {
-        if ((s.titleAr + ' ' + s.shortAr).toLowerCase().includes(q)) {
+        if ((s.titleAr + ' ' + (s.shortAr || '')).toLowerCase().includes(q)) {
           results.push({ type: 'مجال بلدي', title: s.titleAr, action: `closeSearchOverlay(); navigateTo('/${s.slug}')` });
         }
       });
       state.jobs.forEach(j => {
-        if ((j.titleAr + ' ' + j.department).toLowerCase().includes(q)) {
+        if ((j.titleAr + ' ' + (j.department || '')).toLowerCase().includes(q)) {
           results.push({ type: 'توظيف', title: j.titleAr, action: `closeSearchOverlay(); navigateTo('/jobs')` });
         }
       });
@@ -953,26 +634,9 @@
       `).join('');
     };
 
-    // =========================================================================
-    // REAL-TIME FIRESTORE SYNC
-    // =========================================================================
-    async function recordPortalVisit() {
-      try {
-        if (!db) return;
-        if (sessionStorage.getItem('affroun_visit_counted')) return;
-        sessionStorage.setItem('affroun_visit_counted', '1');
-        await setDoc(doc(db, 'site_analytics', 'traffic'), {
-          dailyVisits: increment(1),
-          monthlyVisits: increment(1),
-          lastUpdated: serverTimestamp()
-        }, { merge: true });
-      } catch (e) {}
-    }
-
+    // Firestore Synchronization
     function initRealtimeFirestoreSync() {
       if (!db) return;
-      recordPortalVisit();
-
       const safeCatch = (err) => {};
 
       onSnapshot(doc(db, 'site_settings', 'general'), (snap) => {
@@ -991,47 +655,39 @@
 
       onSnapshot(doc(db, 'site_settings', 'announcement'), (snap) => {
         if (snap.exists()) {
-          state.announcement = { ...state.announcement, ...snap.data() };
+          state.announcement = snap.data();
+          triggerUrgentAnnouncementIfNeeded();
         }
-        triggerUrgentAnnouncementIfNeeded();
-      }, () => {
-        triggerUrgentAnnouncementIfNeeded();
-      });
+      }, safeCatch);
 
       onSnapshot(collection(db, 'sectors'), (snap) => {
-        if (!snap.empty) {
-          state.sectors = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          renderPortal();
-        }
+        state.sectors = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderPortal();
       }, safeCatch);
 
       onSnapshot(collection(db, 'news'), (snap) => {
-        if (!snap.empty) {
-          state.news = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          renderPortal();
-        }
+        state.news = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderPortal();
       }, safeCatch);
 
       onSnapshot(collection(db, 'jobs'), (snap) => {
-        if (!snap.empty) {
-          state.jobs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          renderPortal();
-        }
+        state.jobs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderPortal();
       }, safeCatch);
 
       onSnapshot(collection(db, 'suggestions'), (snap) => {
-        if (!snap.empty) {
-          state.suggestions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          renderPortal();
-        }
+        state.suggestions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderPortal();
       }, safeCatch);
 
       onSnapshot(collection(db, 'polls'), (snap) => {
         if (!snap.empty) {
           const first = snap.docs[0];
           state.poll = { id: first.id, ...first.data() };
-          renderPortal();
+        } else {
+          state.poll = null;
         }
+        renderPortal();
       }, safeCatch);
 
       onSnapshot(collection(db, 'appointments'), (snap) => {
@@ -1089,11 +745,9 @@
     }
 
     // =========================================================================
-    // INSTANT LOGIN SUCCESS DISPATCHER
+    // AUTHENTICATION FLOW
     // =========================================================================
     async function completeCitizenLoginSuccess(citizenRecord, toastMsg) {
-      showAuthSuccessState('تم تسجيل الدخول بنجاح!', `مرحباً بك ${citizenRecord.fullName}، جاري نقلك إلى فضائك...`);
-
       state.user = { uid: citizenRecord.uid, email: citizenRecord.email, displayName: citizenRecord.fullName };
       state.userProfile = citizenRecord;
       localStorage.setItem('affroun_active_user', JSON.stringify(citizenRecord));
@@ -1103,23 +757,15 @@
       state.myReports = getLocalList('affroun_local_reports').filter(r => r.uid === citizenRecord.uid);
       state.myJobApplications = getLocalList('affroun_local_job_apps').filter(j => j.uid === citizenRecord.uid);
 
-      await new Promise(r => setTimeout(r, 600));
       hideAuthLoader();
       state.route = '/citizen';
       state.citizenTab = 'bookings';
       renderPortal();
-      showToast(toastMsg || `مرحباً بك مجدداً في فضاء المواطن: ${citizenRecord.fullName}`);
+      showToast(toastMsg || `مرحباً بك مجدداً: ${citizenRecord.fullName}`);
     }
 
-    // =========================================================================
-    // HYBRID AUTHENTICATION CONTROLLER (INSTANT & FAIL-SAFE)
-    // =========================================================================
     window.handleCitizenAuthSubmit = async function(e) {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-
+      if (e) { e.preventDefault(); e.stopPropagation(); }
       const emailInput = document.getElementById('auth-email');
       const passInput = document.getElementById('auth-password');
       if (!emailInput || !passInput) return;
@@ -1131,21 +777,15 @@
         showToast('يرجى ملء كافة الحقول الإجبارية', 'error');
         return;
       }
-
       if (password.length < 6) {
-        showToast('كلمة المرور يجب أن لا تقل عن 6 أحرف أو أرقام', 'error');
+        showToast('كلمة المرور يجب أن لا تقل عن 6 أحرف', 'error');
         return;
       }
 
       const citizensList = getStoredCitizens();
 
-      // ========================================================
-      // 1. LOGIN MODE: ZERO HANG GUARANTEED
-      // ========================================================
       if (state.authMode === 'login') {
-        showAuthLoader('جاري التحقق من بيانات الدخول...', 'يرجى الانتظار لحظات لفتح فضائك الخاص');
-
-        // Check Local Store First (0ms Instant Entry)
+        showAuthLoader('جاري التحقق من بيانات الدخول...');
         const localMatched = citizensList.find(c => c.email.toLowerCase() === email);
         if (localMatched) {
           if (localMatched.password === password) {
@@ -1158,7 +798,6 @@
           }
         }
 
-        // Try Remote Firebase with 2s strict timeout
         let fbSuccess = false;
         let fbUser = null;
         if (auth) {
@@ -1168,9 +807,7 @@
               fbSuccess = true;
               fbUser = cred.user;
             }
-          } catch (fbErr) {
-            // Firebase timed out or rejected
-          }
+          } catch (fbErr) {}
         }
 
         if (fbSuccess && fbUser) {
@@ -1179,8 +816,7 @@
             fullName: fbUser.displayName || email.split('@')[0],
             email: email,
             phone: '',
-            neighborhood: 'بلدية العفرون',
-            birthDate: ''
+            neighborhood: 'بلدية العفرون'
           };
           citizensList.push(citizenRecord);
           saveStoredCitizens(citizensList);
@@ -1188,42 +824,31 @@
           return;
         }
 
-        // User not found in either system
         hideAuthLoader();
-        showToast('هذا الحساب غير مسجل بعد، يرجى الضغط على "إنشاء حساب جديد"', 'error');
+        showToast('هذا الحساب غير مسجل بعد، يرجى إنشاء حساب جديد', 'error');
         state.authMode = 'register';
         renderPortal();
 
-      // ========================================================
-      // 2. REGISTER MODE: ZERO HANG GUARANTEED
-      // ========================================================
       } else {
-        const fullNameEl = document.getElementById('auth-fullname');
-        const birthDateEl = document.getElementById('auth-birthdate');
-        const phoneEl = document.getElementById('auth-phone');
-        const neighborhoodEl = document.getElementById('auth-neighborhood');
-
-        const fullName = (fullNameEl?.value || '').trim();
-        const birthDate = birthDateEl?.value || '';
-        const phone = (phoneEl?.value || '').trim();
-        const neighborhood = (neighborhoodEl?.value || '').trim();
+        const fullName = (document.getElementById('auth-fullname')?.value || '').trim();
+        const birthDate = document.getElementById('auth-birthdate')?.value || '';
+        const phone = (document.getElementById('auth-phone')?.value || '').trim();
+        const neighborhood = (document.getElementById('auth-neighborhood')?.value || '').trim();
 
         if (!fullName || !birthDate || !phone || !neighborhood) {
           showToast('يرجى ملء جميع الحقول المطلوبة للتسجيل', 'error');
           return;
         }
 
-        // Check if already registered
         const alreadyExists = citizensList.some(c => c.email.toLowerCase() === email);
         if (alreadyExists) {
-          showToast('هذا البريد الإلكتروني مسجل مسبقاً، يمكنك تسجيل الدخول مباشرة', 'error');
+          showToast('هذا البريد مسجل مسبقاً، يمكنك تسجيل الدخول مباشرة', 'error');
           state.authMode = 'login';
           renderPortal();
           return;
         }
 
-        showAuthLoader('جاري إنشاء وتفعيل الحساب...', 'إعداد صلاحيات المواطن والخدمات الرقمية');
-
+        showAuthLoader('جاري تفعيل وإنشاء الحساب...');
         const assignedUid = 'cit_' + Date.now();
         const newCitizen = {
           uid: assignedUid,
@@ -1236,11 +861,9 @@
           createdAt: new Date().toISOString()
         };
 
-        // Guaranteed instant save
         citizensList.push(newCitizen);
         saveStoredCitizens(citizensList);
 
-        // Async non-blocking Firebase registration in background
         if (auth) {
           withTimeout(createUserWithEmailAndPassword(auth, email, password), 1800)
             .then(cred => {
@@ -1258,19 +881,16 @@
                   }).catch(() => {});
                 }
               }
-            })
-            .catch(() => {});
+            }).catch(() => {});
         }
 
-        await completeCitizenLoginSuccess(newCitizen, 'تم إنشاء وتفعيل حسابك بنجاح! مرحباً بك في فضاء المواطن');
+        await completeCitizenLoginSuccess(newCitizen, 'تم إنشاء وتفعيل حسابك بنجاح!');
       }
     };
 
     window.handleCitizenLogout = async function() {
       if (auth) {
-        try {
-          await signOut(auth);
-        } catch (e) {}
+        try { await signOut(auth); } catch (e) {}
       }
       localStorage.removeItem('affroun_active_user');
       state.user = null;
@@ -1279,190 +899,243 @@
       state.myComplaints = [];
       state.myReports = [];
       state.myJobApplications = [];
-      showToast('تم تسجيل الخروج بنجاح من فضاء المواطن');
+      showToast('تم تسجيل الخروج بنجاح');
       navigateTo('/');
     };
 
     // =========================================================================
-    // SECTORS AUTO-SLIDER
+    // CALENDAR CONTROLLER & APPOINTMENT LOGIC
     // =========================================================================
-    let sectorSliderTimer = null;
-    function startSectorsAutoSlider() {
-      if (sectorSliderTimer) clearInterval(sectorSliderTimer);
-      sectorSliderTimer = setInterval(() => {
-        if (state.route !== '/') return;
-        const track = document.getElementById('sectors-slider-track');
-        if (!track) return;
-        const step = 300;
-        const maxScroll = track.scrollWidth - track.clientWidth;
-        if (Math.abs(track.scrollLeft) >= maxScroll - 10) {
-          track.scrollTo({ left: 0, behavior: 'smooth' });
-        } else {
-          track.scrollBy({ left: -step, behavior: 'smooth' });
-        }
-      }, 2000);
-    }
+    window.changeCalendarMonth = function(delta) {
+      let m = state.calendarMonth + delta;
+      let y = state.calendarYear;
+      if (m > 11) { m = 0; y += 1; }
+      else if (m < 0) { m = 11; y -= 1; }
 
-    window.scrollSectorsTrack = function(direction) {
-      const track = document.getElementById('sectors-slider-track');
-      if (!track) return;
-      const offset = direction === 'right' ? 320 : -320;
-      track.scrollBy({ left: offset, behavior: 'smooth' });
-    };
-
-    // =========================================================================
-    // ANIMATED COUNTERS
-    // =========================================================================
-    function animateHomeCounters() {
-      document.querySelectorAll('[data-stat-target]').forEach(el => {
-        const target = Number(el.getAttribute('data-stat-target')) || 0;
-        const suffix = el.getAttribute('data-stat-suffix') || '';
-        let current = 0;
-        const step = Math.max(1, Math.ceil(target / 25));
-        const interval = setInterval(() => {
-          current += step;
-          if (current >= target) {
-            current = target;
-            clearInterval(interval);
-          }
-          el.textContent = `${current}${suffix}`;
-        }, 35);
-      });
-    }
-
-    // =========================================================================
-    // CITIZEN ACTIONS (POLL, SUGGESTIONS, REPORTS, JOBS, APPOINTMENTS, COMPLAINTS)
-    // =========================================================================
-    window.castCitizenPollVote = async function(optionId) {
-      if (!state.user) {
-        showToast('يرجى تسجيل الدخول بحساب مواطن للمشاركة في التصويت', 'error');
-        navigateTo('/citizen');
+      const curr = new Date();
+      // لا نرجع لما قبل الشهر الحالي
+      if (y < curr.getFullYear() || (y === curr.getFullYear() && m < curr.getMonth())) {
         return;
       }
-
-      const voters = state.poll.voters || {};
-      if (voters[state.user.uid]) {
-        showToast('لقد قمت بالتصويت مسبقاً في هذا الاستبيان', 'error');
-        return;
-      }
-
-      const updatedOptions = (state.poll.options || []).map(opt =>
-        opt.id === optionId ? { ...opt, votes: (Number(opt.votes) || 0) + 1 } : opt
-      );
-      const updatedVoters = { ...voters, [state.user.uid]: optionId };
-
-      state.poll = { ...state.poll, options: updatedOptions, voters: updatedVoters };
+      state.calendarMonth = m;
+      state.calendarYear = y;
       renderPortal();
-
-      if (db) {
-        try {
-          await setDoc(doc(db, 'polls', state.poll.id || 'poll-2026-q4'), {
-            questionAr: state.poll.questionAr,
-            options: updatedOptions,
-            voters: updatedVoters
-          }, { merge: true });
-        } catch (e) {}
-      }
-      showToast('شكراً لمشاركتك! تم تسجيل صوتك بنجاح');
     };
 
-    window.submitCitizenSuggestion = async function(e) {
+    window.selectAppointmentDate = function(dateStr) {
+      state.selectedBookingDate = dateStr;
+      renderPortal();
+    };
+
+    // تقييم حالة اليوم: أخضر (متاح) أو أحمر (غير متاح أو مكتمل أو في الماضي)
+    function evaluateDayStatus(year, month, day) {
+      const pad = (n) => String(n).padStart(2, '0');
+      const dateStr = `${year}-${pad(month + 1)}-${pad(day)}`;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const targetDate = new Date(year, month, day);
+
+      // 1. إذا كان في الماضي -> أحمر ومغلق
+      if (targetDate < today) {
+        return { isSelectable: false, isGreen: false, reason: 'منتهي', remaining: 0, dateStr };
+      }
+
+      // 2. هل حدده رئيس البلدية؟
+      // التحديد إما بتواريخ محددة (allowedDates) أو بأيام أسبوع محددة (allowedWeekdays)
+      const allowedDates = state.settings.allowedDates || [];
+      const allowedWeekdays = state.settings.allowedWeekdays || [];
+
+      let isAllowedByMayor = false;
+      if (allowedDates.length > 0) {
+        isAllowedByMayor = allowedDates.includes(dateStr);
+      } else if (allowedWeekdays.length > 0) {
+        isAllowedByMayor = allowedWeekdays.includes(targetDate.getDay());
+      }
+
+      // إذا لم يحدده رئيس البلدية -> أحمر فوراً وغير قابل للاختيار
+      if (!isAllowedByMayor) {
+        return { isSelectable: false, isGreen: false, reason: 'غير متاح', remaining: 0, dateStr };
+      }
+
+      // 3. التحقق من اكتمال الأماكن (إذا اكتملت يتحول الأخضر لأحمر)
+      const dailyLimit = Number(state.settings.dailySlotsLimit) || 5;
+      const bookedCount = state.allAppointments.filter(a => a.date === dateStr).length;
+      const remainingSlots = Math.max(0, dailyLimit - bookedCount);
+
+      if (remainingSlots <= 0) {
+        return { isSelectable: false, isGreen: false, reason: 'مكتمل العدد', remaining: 0, dateStr };
+      }
+
+      // 4. أخضر ومتاح للاختيار
+      return { isSelectable: true, isGreen: true, reason: 'متاح للحجز', remaining: remainingSlots, dateStr };
+    }
+
+    // =========================================================================
+    // SUBMISSION CONTROLLERS (WITH 2 MONTHS & 1 MONTH RESTRICTIONS)
+    // =========================================================================
+
+    // 1. موعد كل شهرين
+    window.submitCitizenAppointment = async function(e) {
       e.preventDefault();
-      if (!state.user) {
-        showToast('يجب تسجيل الدخول بحساب لتقديم اقتراح', 'error');
-        navigateTo('/citizen');
+      if (!state.user) return;
+
+      const dateVal = state.selectedBookingDate;
+      const timeVal = document.getElementById('book-time').value;
+      const department = document.getElementById('book-dept').value;
+      const reason = document.getElementById('book-reason').value.trim();
+
+      if (!dateVal) {
+        showToast('يرجى اختيار يوم متاح (باللون الأخضر) من التقويم أولاً', 'error');
         return;
       }
 
-      const titleAr = document.getElementById('sug-title').value.trim();
-      const serviceCategory = document.getElementById('sug-category').value;
-      const detailsAr = document.getElementById('sug-details').value.trim();
+      const dayCheck = evaluateDayStatus(
+        Number(dateVal.split('-')[0]),
+        Number(dateVal.split('-')[1]) - 1,
+        Number(dateVal.split('-')[2])
+      );
 
-      const newSug = {
-        id: 'sug_' + Date.now(),
+      if (!dayCheck.isSelectable) {
+        showToast(`اليوم المختار (${dateVal}) غير متاح أو اكتملت أماكنه`, 'error');
+        return;
+      }
+
+      // شرط الشهرين (60 يوماً من آخر موعد مسجل)
+      const sixtyDaysAgo = new Date();
+      sixtyDaysAgo.setDate(sixtyDaysAgo.getDate() - 60);
+      const minAllowedAppointmentDate = sixtyDaysAgo.toISOString().split('T')[0];
+
+      const recentAppointment = state.myAppointments.find(a => {
+        const d = a.date || (a.createdAt ? a.createdAt.split('T')[0] : '');
+        return d && d >= minAllowedAppointmentDate;
+      });
+
+      if (recentAppointment) {
+        showToast(`لا يمكنك حجز موعد جديد إلا بعد مرور شهرين (60 يوماً). آخر موعد محجوز كان بتاريخ: ${recentAppointment.date}`, 'error');
+        return;
+      }
+
+      const newAppt = {
+        id: 'apt_' + Date.now(),
         uid: state.user.uid,
-        citizenName: state.userProfile?.fullName || state.user.displayName || 'مواطن مسجل',
-        titleAr,
-        serviceCategory,
-        detailsAr,
-        votes: 1,
-        voters: { [state.user.uid]: true },
-        published: true,
-        status: 'معتمد ومنشور',
+        citizenName: state.userProfile?.fullName || state.user.displayName || 'مواطن',
+        citizenEmail: state.user.email,
+        neighborhood: state.userProfile?.neighborhood || 'العفرون',
+        date: dateVal,
+        time: timeVal,
+        department,
+        reason,
+        status: 'مؤكد - بانتظار الحضور',
+        adminReply: '',
         createdAt: new Date().toISOString()
       };
 
-      state.suggestions.unshift(newSug);
+      state.myAppointments.unshift(newAppt);
+      state.allAppointments.unshift(newAppt);
+      const localAppts = getLocalList('affroun_local_appointments');
+      localAppts.unshift(newAppt);
+      saveLocalList('affroun_local_appointments', localAppts);
 
       if (db) {
         try {
-          await addDoc(collection(db, 'suggestions'), {
-            ...newSug,
+          await addDoc(collection(db, 'appointments'), {
+            ...newAppt,
             createdAt: serverTimestamp()
           });
         } catch (err) {}
       }
 
+      state.selectedBookingDate = '';
       e.target.reset();
-      showToast('تم إرسال اقتراحك ونشره بنجاح في فضاء المبادرات');
+      showToast('تم حجز موعدك الإداري بنجاح وتثبيته في حسابك');
+      state.citizenTab = 'history';
       renderPortal();
     };
 
-    window.upvoteSuggestion = async function(sugId) {
-      if (!state.user) {
-        showToast('يرجى تسجيل الدخول بحساب لتأييد الاقتراحات', 'error');
-        navigateTo('/citizen');
-        return;
-      }
-      const target = state.suggestions.find(s => s.id === sugId);
-      if (!target) return;
-      const voters = target.voters || {};
-      if (voters[state.user.uid]) {
-        showToast('لقد قمت بتأييد هذا الاقتراح مسبقاً', 'error');
+    // 2. شكوى واحدة كل شهر (30 يوماً)
+    window.submitCitizenComplaint = async function(e) {
+      e.preventDefault();
+      if (!state.user) return;
+
+      // شرط الشهر الواحد للشكاوى
+      const thirtyDaysAgo = new Date();
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+      const minAllowedComplaintDate = thirtyDaysAgo.toISOString().split('T')[0];
+
+      const recentComplaint = state.myComplaints.find(c => {
+        const d = c.date || (c.createdAt ? c.createdAt.split('T')[0] : '');
+        return d && d >= minAllowedComplaintDate;
+      });
+
+      if (recentComplaint) {
+        showToast(`يُسمح بتقديم شكوى واحدة فقط كل شهر (30 يوماً). تم تقديم آخر شكوى بتاريخ: ${recentComplaint.date}`, 'error');
         return;
       }
 
-      target.votes = (Number(target.votes) || 0) + 1;
-      target.voters = { ...voters, [state.user.uid]: true };
-      renderPortal();
+      const sectorVal = document.getElementById('comp-sector').value;
+      const [sectorSlug, department] = sectorVal.split('|');
+      const subject = document.getElementById('comp-subject').value.trim();
+      const body = document.getElementById('comp-body').value.trim();
+
+      const newComp = {
+        id: 'comp_' + Date.now(),
+        uid: state.user.uid,
+        citizenName: state.userProfile?.fullName || state.user.displayName || 'مواطن',
+        citizenEmail: state.user.email,
+        sectorSlug,
+        department,
+        subject,
+        body,
+        imageData: state.complaintCompressedImage || '',
+        date: new Date().toISOString().split('T')[0],
+        status: 'قيد الدراسة والمراجعة',
+        adminReply: '',
+        createdAt: new Date().toISOString()
+      };
+
+      state.myComplaints.unshift(newComp);
+      const localComps = getLocalList('affroun_local_complaints');
+      localComps.unshift(newComp);
+      saveLocalList('affroun_local_complaints', localComps);
 
       if (db) {
         try {
-          await updateDoc(doc(db, 'suggestions', sugId), {
-            votes: target.votes,
-            [`voters.${state.user.uid}`]: true
+          await addDoc(collection(db, 'complaints'), {
+            ...newComp,
+            createdAt: serverTimestamp()
           });
-        } catch (e) {}
+        } catch (err) {}
       }
-      showToast('تم تسجيل تأييدك للاقتراح');
+
+      state.complaintCompressedImage = '';
+      e.target.reset();
+      showToast('تم إرسال شكواك بنجاح');
+      state.citizenTab = 'history';
+      renderPortal();
     };
 
-    window.detectCitizenGPS = function() {
-      const locInput = document.getElementById('report-coords');
-      if (!navigator.geolocation) {
-        showToast('المتصفح لا يدعم تحديد الموقع الجغرافي', 'error');
-        return;
-      }
-      if (locInput) locInput.value = 'جاري تحديد الإحداثيات...';
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          if (locInput) {
-            locInput.value = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
-          }
-          showToast('تم التقاط الإحداثيات الجغرافية بنجاح');
-        },
-        () => {
-          if (locInput) locInput.value = '';
-          showToast('تعذر الوصول إلى GPS، يرجى كتابة اسم الحي يدوياً', 'error');
-        }
-      );
-    };
-
+    // 3. تبليغ حضري واحد كل شهر (30 يوماً)
     window.submitUrbanReportForm = async function(e) {
       e.preventDefault();
       if (!state.user) {
         showToast('يرجى تسجيل الدخول لإرسال تبليغ حضري', 'error');
         navigateTo('/citizen');
+        return;
+      }
+
+      // شرط الشهر الواحد للبلاغات الحضرية
+      const thirtyDaysAgo = new Date();
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+      const minAllowedReportDate = thirtyDaysAgo.toISOString().split('T')[0];
+
+      const recentReport = state.myReports.find(r => {
+        const d = r.date || (r.createdAt ? r.createdAt.split('T')[0] : '');
+        return d && d >= minAllowedReportDate;
+      });
+
+      if (recentReport) {
+        showToast(`يُسمح بتقديم تبليغ حضري واحد فقط كل شهر (30 يوماً). تم تقديم آخر تبليغ بتاريخ: ${recentReport.date}`, 'error');
         return;
       }
 
@@ -1477,7 +1150,7 @@
         description: document.getElementById('report-desc').value.trim(),
         imageData: state.reportCompressedImage || '',
         date: new Date().toISOString().split('T')[0],
-        status: 'مستلم - قيد التوجيه الميداني',
+        status: 'مستلم - قيد المعالجة الميدانية',
         adminReply: '',
         createdAt: new Date().toISOString()
       };
@@ -1498,10 +1171,30 @@
 
       state.reportCompressedImage = '';
       e.target.reset();
-      showToast('تم إرسال التبليغ الحضري بنجاح إلى المصلحة التقنية');
+      showToast('تم إرسال التبليغ الحضري بنجاح');
       navigateTo('/citizen');
       state.citizenTab = 'history';
       renderPortal();
+    };
+
+    // Other actions
+    window.detectCitizenGPS = function() {
+      const locInput = document.getElementById('report-coords');
+      if (!navigator.geolocation) {
+        showToast('المتصفح لا يدعم تحديد الموقع', 'error');
+        return;
+      }
+      if (locInput) locInput.value = 'جاري تحديد الإحداثيات...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          if (locInput) locInput.value = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
+          showToast('تم تحديد الموقع الجغرافي بنجاح');
+        },
+        () => {
+          if (locInput) locInput.value = '';
+          showToast('تعذر الوصول إلى GPS', 'error');
+        }
+      );
     };
 
     window.openJobApplyModal = function(jobId, jobTitle) {
@@ -1538,7 +1231,7 @@
         return;
       }
       if (cvFile.size > 720 * 1024) {
-        showToast('حجم السيرة الذاتية يتجاوز 700 كيلوبايت، يرجى ضغط الملف أولاً', 'error');
+        showToast('حجم السيرة الذاتية يتجاوز 700 كيلوبايت', 'error');
         return;
       }
 
@@ -1556,7 +1249,7 @@
           cvFileName: cvFile.name,
           cvBase64: ev.target.result,
           date: new Date().toISOString().split('T')[0],
-          status: 'ملف مودع - قيد الدراسة',
+          status: 'ملف مودع - قيد التدقيق',
           adminReply: '',
           createdAt: new Date().toISOString()
         };
@@ -1577,7 +1270,7 @@
 
         closeJobApplyModal();
         e.target.reset();
-        showToast('تم إيداع ملف ترشحك وسيرتك الذاتية بنجاح');
+        showToast('تم إيداع ملف ترشحك بنجاح');
         navigateTo('/citizen');
         state.citizenTab = 'history';
         renderPortal();
@@ -1585,146 +1278,111 @@
       reader.readAsDataURL(cvFile);
     };
 
-    function isDateAllowedByAdmin(dateStr) {
-      if (!dateStr) return false;
-      const todayStr = new Date().toISOString().split('T')[0];
-      if (dateStr < todayStr) return false;
-
-      const specificDates = state.settings.allowedDates || [];
-      if (specificDates.length > 0) {
-        return specificDates.includes(dateStr);
+    window.castCitizenPollVote = async function(optionId) {
+      if (!state.user) {
+        showToast('يرجى تسجيل الدخول للمشاركة في التصويت', 'error');
+        navigateTo('/citizen');
+        return;
       }
+      if (!state.poll) return;
 
-      const d = new Date(dateStr + 'T00:00:00');
-      const weekday = d.getDay();
-      const allowedWeekdays = state.settings.allowedWeekdays || [0, 2, 4];
-      return allowedWeekdays.includes(weekday);
-    }
-
-    function getWeeklyBookingsCount(targetDateStr) {
-      const target = new Date(targetDateStr + 'T00:00:00');
-      const startOfWeek = new Date(target);
-      startOfWeek.setDate(target.getDate() - target.getDay());
-      const endOfWeek = new Date(startOfWeek);
-      endOfWeek.setDate(startOfWeek.getDate() + 6);
-
-      const startStr = startOfWeek.toISOString().split('T')[0];
-      const endStr = endOfWeek.toISOString().split('T')[0];
-
-      return state.allAppointments.filter(a => a.date >= startStr && a.date <= endStr).length;
-    }
-
-    window.submitCitizenAppointment = async function(e) {
-      e.preventDefault();
-      if (!state.user) return;
-
-      const dateVal = document.getElementById('book-date').value;
-      const timeVal = document.getElementById('book-time').value;
-      const department = document.getElementById('book-dept').value;
-      const reason = document.getElementById('book-reason').value.trim();
-
-      if (!isDateAllowedByAdmin(dateVal)) {
-        showToast('التاريخ المختار غير متاح للاستقبال الإداري، يرجى اختيار أحد الأيام المسموحة من الإدارة', 'error');
+      const voters = state.poll.voters || {};
+      if (voters[state.user.uid]) {
+        showToast('لقد شاركت في هذا الاستطلاع مسبقاً', 'error');
         return;
       }
 
-      const quota = Number(state.settings.weeklyBookingQuota) || 15;
-      if (getWeeklyBookingsCount(dateVal) >= quota) {
-        showToast('اكتمل عدد المواعيد المتاحة لهذا الأسبوع، يرجى اختيار موعد في الأسبوع الموالي', 'error');
-        return;
-      }
-
-      const newAppt = {
-        id: 'apt_' + Date.now(),
-        uid: state.user.uid,
-        citizenName: state.userProfile?.fullName || state.user.displayName || 'مواطن',
-        citizenEmail: state.user.email,
-        birthDate: state.userProfile?.birthDate || 'غير محدد',
-        neighborhood: state.userProfile?.neighborhood || 'العفرون',
-        date: dateVal,
-        time: timeVal,
-        department,
-        reason,
-        status: 'مؤكد - بانتظار الحضور',
-        adminReply: '',
-        createdAt: new Date().toISOString()
-      };
-
-      state.myAppointments.unshift(newAppt);
-      state.allAppointments.unshift(newAppt);
-      const localAppts = getLocalList('affroun_local_appointments');
-      localAppts.unshift(newAppt);
-      saveLocalList('affroun_local_appointments', localAppts);
+      const updatedOptions = (state.poll.options || []).map(opt =>
+        opt.id === optionId ? { ...opt, votes: (Number(opt.votes) || 0) + 1 } : opt
+      );
+      const updatedVoters = { ...voters, [state.user.uid]: optionId };
+      state.poll = { ...state.poll, options: updatedOptions, voters: updatedVoters };
+      renderPortal();
 
       if (db) {
         try {
-          await addDoc(collection(db, 'appointments'), {
-            ...newAppt,
+          await setDoc(doc(db, 'polls', state.poll.id), {
+            questionAr: state.poll.questionAr,
+            options: updatedOptions,
+            voters: updatedVoters
+          }, { merge: true });
+        } catch (e) {}
+      }
+      showToast('تم تسجيل صوتك بنجاح');
+    };
+
+    window.submitCitizenSuggestion = async function(e) {
+      e.preventDefault();
+      if (!state.user) {
+        showToast('يجب تسجيل الدخول لتقديم اقتراح', 'error');
+        navigateTo('/citizen');
+        return;
+      }
+
+      const titleAr = document.getElementById('sug-title').value.trim();
+      const serviceCategory = document.getElementById('sug-category').value;
+      const detailsAr = document.getElementById('sug-details').value.trim();
+
+      const newSug = {
+        id: 'sug_' + Date.now(),
+        uid: state.user.uid,
+        citizenName: state.userProfile?.fullName || state.user.displayName || 'مواطن',
+        titleAr,
+        serviceCategory,
+        detailsAr,
+        votes: 1,
+        voters: { [state.user.uid]: true },
+        published: true,
+        status: 'معتمد ومنشور',
+        createdAt: new Date().toISOString()
+      };
+
+      state.suggestions.unshift(newSug);
+      if (db) {
+        try {
+          await addDoc(collection(db, 'suggestions'), {
+            ...newSug,
             createdAt: serverTimestamp()
           });
         } catch (err) {}
       }
 
       e.target.reset();
-      showToast('تم حجز موعدك الإداري بنجاح وتثبيته في حسابك');
+      showToast('تم إرسال اقتراحك بنجاح');
       renderPortal();
     };
 
-    window.submitCitizenComplaint = async function(e) {
-      e.preventDefault();
-      if (!state.user) return;
-
-      const sectorVal = document.getElementById('comp-sector').value;
-      const [sectorSlug, department] = sectorVal.split('|');
-
-      const alreadyExists = state.myComplaints.some(c => c.sectorSlug === sectorSlug);
-      if (alreadyExists) {
-        showToast(`لقد قمت بتسجيل شكوى مسبقاً في مجال "${department}" (مسموح بشكوى واحدة لكل مجال)`, 'error');
+    window.upvoteSuggestion = async function(sugId) {
+      if (!state.user) {
+        showToast('يرجى تسجيل الدخول لتأييد الاقتراحات', 'error');
+        navigateTo('/citizen');
+        return;
+      }
+      const target = state.suggestions.find(s => s.id === sugId);
+      if (!target) return;
+      const voters = target.voters || {};
+      if (voters[state.user.uid]) {
+        showToast('لقد قمت بتأييد هذا الاقتراح مسبقاً', 'error');
         return;
       }
 
-      const subject = document.getElementById('comp-subject').value.trim();
-      const body = document.getElementById('comp-body').value.trim();
-
-      const newComp = {
-        id: 'comp_' + Date.now(),
-        uid: state.user.uid,
-        citizenName: state.userProfile?.fullName || state.user.displayName || 'مواطن',
-        citizenEmail: state.user.email,
-        sectorSlug,
-        department,
-        subject,
-        body,
-        imageData: state.complaintCompressedImage || '',
-        date: new Date().toISOString().split('T')[0],
-        status: 'قيد الدراسة والمراجعة',
-        adminReply: '',
-        createdAt: new Date().toISOString()
-      };
-
-      state.myComplaints.unshift(newComp);
-      const localComps = getLocalList('affroun_local_complaints');
-      localComps.unshift(newComp);
-      saveLocalList('affroun_local_complaints', localComps);
+      target.votes = (Number(target.votes) || 0) + 1;
+      target.voters = { ...voters, [state.user.uid]: true };
+      renderPortal();
 
       if (db) {
         try {
-          await addDoc(collection(db, 'complaints'), {
-            ...newComp,
-            createdAt: serverTimestamp()
+          await updateDoc(doc(db, 'suggestions', sugId), {
+            votes: target.votes,
+            [`voters.${state.user.uid}`]: true
           });
-        } catch (err) {}
+        } catch (e) {}
       }
-
-      state.complaintCompressedImage = '';
-      e.target.reset();
-      showToast('تم إرسال شكواك بنجاح وتوجيهها إلى المصلحة المختصة');
-      state.citizenTab = 'history';
-      renderPortal();
+      showToast('تم تسجيل تأييدك للاقتراح');
     };
 
     // =========================================================================
-    // MAIN UI RENDERER
+    // UI RENDERERS
     // =========================================================================
     function renderPortal() {
       const root = document.getElementById('portal-root');
@@ -1739,10 +1397,6 @@
       `;
 
       if (window.lucide) lucide.createIcons();
-      if (state.route === '/') {
-        animateHomeCounters();
-        startSectorsAutoSlider();
-      }
     }
 
     function renderHeaderAndTicker() {
@@ -1830,22 +1484,24 @@
             </div>
           ` : ''}
 
-          <div class="w-full bg-forest-900 border-t border-white/10 h-9 flex items-center overflow-hidden">
-            <div class="px-3 sm:px-5 h-full bg-gold-500 text-forest-950 font-displayAr font-extrabold text-xs flex items-center gap-1.5 shrink-0 z-10">
-              <span class="w-2 h-2 rounded-full bg-forest-950"></span>
-              <span>مباشر البلدية</span>
-            </div>
-            <div class="flex-1 overflow-hidden relative h-full flex items-center">
-              <div class="animate-ticker-rtl text-xs font-semibold text-ivory-100 gap-12">
-                ${tickerItems.map(item => `
-                  <span class="inline-flex items-center gap-2 mx-6">
-                    <span class="text-gold-400">◆</span>
-                    <span>${item}</span>
-                  </span>
-                `).join('')}
+          ${tickerItems.length > 0 ? `
+            <div class="w-full bg-forest-900 border-t border-white/10 h-9 flex items-center overflow-hidden">
+              <div class="px-3 sm:px-5 h-full bg-gold-500 text-forest-950 font-displayAr font-extrabold text-xs flex items-center gap-1.5 shrink-0 z-10">
+                <span class="w-2 h-2 rounded-full bg-forest-950"></span>
+                <span>مباشر البلدية</span>
+              </div>
+              <div class="flex-1 overflow-hidden relative h-full flex items-center">
+                <div class="animate-ticker-rtl text-xs font-semibold text-ivory-100 gap-12">
+                  ${tickerItems.map(item => `
+                    <span class="inline-flex items-center gap-2 mx-6">
+                      <span class="text-gold-400">◆</span>
+                      <span>${item}</span>
+                    </span>
+                  `).join('')}
+                </div>
               </div>
             </div>
-          </div>
+          ` : ''}
         </header>
       `;
     }
@@ -1865,23 +1521,19 @@
       return renderHomePage();
     }
 
-    // =========================================================================
-    // PAGE 1: HOME PAGE
-    // =========================================================================
+    // HOME PAGE
     function renderHomePage() {
-      const featuredNews = state.news[0];
-      const secondaryNews = state.news.slice(1, 4);
-      const approvedSuggestions = state.suggestions.filter(s => s.published !== false).slice(0, 3);
-      const totalVotes = (state.poll.options || []).reduce((sum, o) => sum + (Number(o.votes) || 0), 0);
-      const userVotedOption = state.user && state.poll.voters ? state.poll.voters[state.user.uid] : null;
+      const stats = state.settings.stats || [];
+      const hasSectors = state.sectors && state.sectors.length > 0;
+      const hasNews = state.news && state.news.length > 0;
+      const approvedSuggestions = (state.suggestions || []).filter(s => s.published !== false).slice(0, 3);
 
       return `
-        <section class="relative w-full min-h-[78vh] sm:min-h-[84vh] flex items-center overflow-hidden bg-forest-950">
+        <section class="relative w-full min-h-[75vh] flex items-center overflow-hidden bg-forest-950">
           <img
             src="${state.settings.heroBgUrl}"
-            alt="بانوراما بلدية العفرون"
-            onerror="this.src='https://placehold.co/1600x900/0A2E22/C5A059?text=%D8%A8%D9%84%D8%AF%D9%8A%D8%A9+%D8%A7%D9%84%D8%B9%D9%81%D8%B1%D9%88%D9%86'"
-            class="absolute inset-0 w-full h-full object-cover opacity-55 animate-hero-zoom"
+            alt="بلدية العفرون"
+            class="absolute inset-0 w-full h-full object-cover opacity-50 animate-hero-zoom"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/65 to-forest-900/40"></div>
 
@@ -1907,438 +1559,271 @@
               >
                 تبليغ عن انشغال حضري
               </button>
-              <button
-                type="button"
-                onclick="navigateTo('/news')"
-                class="px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm sm:text-base transition-colors"
-              >
-                مستجدات البلدية
-              </button>
             </div>
           </div>
         </section>
 
-        <section class="w-full bg-forest-900 border-y border-gold-500/25 px-4 sm:px-8 lg:px-12 py-8">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            ${(state.settings.stats || []).map(st => `
-              <div class="p-4 sm:p-5 rounded-2xl bg-forest-950/60 border border-white/10 text-center">
-                <div
-                  data-stat-target="${st.value}"
-                  data-stat-suffix="${st.suffix || ''}"
-                  class="font-displayAr font-black text-3xl sm:text-4xl text-gold-400"
-                >
-                  ${st.value}${st.suffix || ''}
+        ${stats.length > 0 ? `
+          <section class="w-full bg-forest-900 border-y border-gold-500/25 px-4 sm:px-8 lg:px-12 py-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              ${stats.map(st => `
+                <div class="p-4 sm:p-5 rounded-2xl bg-forest-950/60 border border-white/10 text-center">
+                  <div class="font-displayAr font-black text-3xl sm:text-4xl text-gold-400">${st.value}${st.suffix || ''}</div>
+                  <div class="text-xs sm:text-sm text-ivory-100/85 font-semibold mt-1.5">${st.labelAr}</div>
                 </div>
-                <div class="text-xs sm:text-sm text-ivory-100/85 font-semibold mt-1.5">${st.labelAr}</div>
-              </div>
-            `).join('')}
-          </div>
-        </section>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
 
+        <!-- SECTORS SECTION (ONLY IF ADDED BY MAYOR) -->
         <section class="w-full px-3 sm:px-8 lg:px-12 py-12 space-y-6 bg-ivory-100">
-          <div class="flex flex-wrap items-end justify-between gap-3">
+          <div class="flex items-center justify-between">
             <div>
-              <span class="text-xs font-bold text-emerald-700">القطاعات والمصالح البلدية</span>
-              <h2 class="font-displayAr font-extrabold text-2xl sm:text-3xl text-forest-900 mt-1">مجالات التنمية والخدمة العمومية</h2>
+              <span class="text-xs font-bold text-emerald-700">المصالح والقطاعات</span>
+              <h2 class="font-displayAr font-extrabold text-2xl sm:text-3xl text-forest-900 mt-1">مجالات الخدمة والتنمية</h2>
             </div>
           </div>
 
-          <div class="relative flex items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onclick="scrollSectorsTrack('right')"
-              aria-label="التمرير لليمين"
-              class="w-11 h-11 rounded-full bg-forest-900 text-gold-400 opacity-55 hover:opacity-100 active:opacity-100 transition-opacity flex items-center justify-center shrink-0 shadow-md"
-            >
-              <i data-lucide="chevron-right" class="w-5 h-5"></i>
-            </button>
-
-            <div
-              id="sectors-slider-track"
-              class="flex-1 flex flex-nowrap gap-4 overflow-x-auto scroll-smooth py-2"
-            >
+          ${!hasSectors ? `
+            <div class="p-8 rounded-3xl bg-white border border-ivory-200 text-center text-charcoal-500 text-sm">
+              لم يتم نشر أي قطاعات بلدية بعد من طرف إدارة البلدية.
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               ${state.sectors.map(sec => `
                 <button
                   type="button"
                   onclick="navigateTo('/${sec.slug}')"
-                  class="w-72 sm:w-80 shrink-0 rounded-2xl bg-gradient-to-l from-forest-900 via-forest-800 to-emerald-700 text-white p-5 text-right border border-gold-500/30 hover:border-gold-400 transition-all flex items-center justify-between gap-4 shadow-md"
+                  class="rounded-2xl bg-gradient-to-l from-forest-900 to-forest-800 text-white p-5 text-right border border-gold-500/30 hover:border-gold-400 transition-all flex items-center justify-between gap-4 shadow-sm"
                 >
-                  <div class="space-y-1.5">
+                  <div>
                     <h3 class="font-displayAr font-bold text-lg text-white">${sec.titleAr}</h3>
-                    <p class="text-xs text-ivory-100/85 line-clamp-2 leading-relaxed">${sec.shortAr}</p>
+                    <p class="text-xs text-ivory-100/80 mt-1 line-clamp-2">${sec.shortAr || ''}</p>
                   </div>
-                  <div class="w-12 h-12 rounded-2xl bg-white/15 text-gold-400 flex items-center justify-center shrink-0">
+                  <div class="w-12 h-12 rounded-xl bg-white/10 text-gold-400 flex items-center justify-center shrink-0">
                     <i data-lucide="${sec.icon || 'layers'}" class="w-6 h-6"></i>
                   </div>
                 </button>
               `).join('')}
             </div>
-
-            <button
-              type="button"
-              onclick="scrollSectorsTrack('left')"
-              aria-label="التمرير لليسار"
-              class="w-11 h-11 rounded-full bg-forest-900 text-gold-400 opacity-55 hover:opacity-100 active:opacity-100 transition-opacity flex items-center justify-center shrink-0 shadow-md"
-            >
-              <i data-lucide="chevron-left" class="w-5 h-5"></i>
-            </button>
-          </div>
-
-          <div class="pt-2 text-center">
-            <button
-              type="button"
-              onclick="navigateTo('/sectors')"
-              class="px-7 py-3 rounded-2xl bg-forest-900 hover:bg-forest-800 text-gold-400 font-bold text-xs sm:text-sm transition-colors"
-            >
-              عرض كل المجالات
-            </button>
-          </div>
+          `}
         </section>
 
+        <!-- NEWS SECTION (ONLY IF ADDED BY MAYOR) -->
         <section class="w-full px-3 sm:px-8 lg:px-12 py-12 space-y-6 bg-ivory-50">
-          <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center justify-between">
             <div>
-              <span class="text-xs font-bold text-gold-600">المركز الإعلامي الرسمي</span>
-              <h2 class="font-displayAr font-extrabold text-2xl sm:text-3xl text-forest-900 mt-1">آخر الأخبار والبيانات البلدية</h2>
+              <span class="text-xs font-bold text-gold-600">المركز الإعلامي</span>
+              <h2 class="font-displayAr font-extrabold text-2xl sm:text-3xl text-forest-900 mt-1">آخر الأخبار والبيانات الرسمية</h2>
             </div>
-            <button type="button" onclick="navigateTo('/news')" class="px-4 py-2.5 rounded-xl bg-forest-900 text-ivory-50 text-xs font-bold hover:bg-forest-800">
-              أرشيف الأخبار
-            </button>
+            ${hasNews ? `
+              <button type="button" onclick="navigateTo('/news')" class="px-4 py-2 rounded-xl bg-forest-900 text-ivory-50 text-xs font-bold">
+                عرض الكل
+              </button>
+            ` : ''}
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            ${featuredNews ? `
-              <article
-                onclick="navigateTo('/news', '${featuredNews.slug}')"
-                class="lg:col-span-7 rounded-3xl bg-white border border-ivory-200 overflow-hidden cursor-pointer group shadow-sm"
-              >
-                <div class="w-full h-64 sm:h-80 overflow-hidden bg-forest-950">
-                  <img src="${featuredNews.imageUrl}" alt="${featuredNews.titleAr}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div class="p-5 sm:p-7 space-y-3">
-                  <div class="flex items-center gap-3 text-xs font-bold">
-                    <span class="px-3 py-1 rounded-full bg-emerald-600/15 text-emerald-700">${featuredNews.category}</span>
-                    <span class="text-charcoal-500">${featuredNews.date}</span>
-                  </div>
-                  <h3 class="font-displayAr font-extrabold text-xl sm:text-2xl text-forest-900 group-hover:text-emerald-700 transition-colors">
-                    ${featuredNews.titleAr}
-                  </h3>
-                  <p class="text-sm text-charcoal-600 leading-relaxed">${featuredNews.excerptAr}</p>
-                </div>
-              </article>
-            ` : ''}
-
-            <div class="lg:col-span-5 flex flex-col justify-between gap-4">
-              ${secondaryNews.map(item => `
+          ${!hasNews ? `
+            <div class="p-8 rounded-3xl bg-white border border-ivory-200 text-center text-charcoal-500 text-sm">
+              لا توجد أخبار أو بيانات منشورة حالياً من قبل مصالح البلدية.
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${state.news.slice(0, 3).map(item => `
                 <article
                   onclick="navigateTo('/news', '${item.slug}')"
-                  class="rounded-2xl bg-white border border-ivory-200 p-4 flex items-center gap-4 cursor-pointer hover:border-forest-900/40 transition-colors shadow-sm"
+                  class="rounded-3xl bg-white border border-ivory-200 overflow-hidden cursor-pointer group shadow-sm flex flex-col justify-between"
                 >
-                  <img src="${item.imageUrl}" alt="${item.titleAr}" class="w-24 h-24 rounded-xl object-cover shrink-0" />
-                  <div class="space-y-1.5">
-                    <span class="text-[11px] font-bold text-gold-600 block">${item.category} • ${item.date}</span>
-                    <h4 class="font-displayAr font-bold text-sm sm:text-base text-forest-900 line-clamp-2">${item.titleAr}</h4>
+                  <div>
+                    ${item.imageUrl ? `
+                      <div class="h-48 overflow-hidden bg-forest-950">
+                        <img src="${item.imageUrl}" alt="${item.titleAr}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                      </div>
+                    ` : ''}
+                    <div class="p-5 space-y-2">
+                      <span class="text-[11px] font-bold text-gold-600 block">${item.date || ''}</span>
+                      <h3 class="font-displayAr font-bold text-base text-forest-900 group-hover:text-emerald-700">${item.titleAr}</h3>
+                      <p class="text-xs text-charcoal-600 line-clamp-2">${item.excerptAr || ''}</p>
+                    </div>
                   </div>
                 </article>
               `).join('')}
             </div>
-          </div>
+          `}
         </section>
 
-        <section class="w-full px-3 sm:px-8 lg:px-12 py-12 bg-ivory-100 border-t border-ivory-200">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div class="lg:col-span-7 space-y-4">
-              <div class="flex items-center justify-between gap-3">
-                <div>
-                  <span class="text-xs font-bold text-emerald-700">الديمقراطية التشاركية</span>
-                  <h2 class="font-displayAr font-extrabold text-2xl text-forest-900">مقترحات المواطنين المعتمدة</h2>
-                </div>
-                <button type="button" onclick="navigateTo('/suggestions')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
-                  تقديم أو تأييد اقتراح
-                </button>
-              </div>
-
+        <!-- POLL SECTION (ONLY IF ACTIVE) -->
+        ${state.poll ? `
+          <section class="w-full px-3 sm:px-8 lg:px-12 py-12 bg-ivory-100 border-t border-ivory-200">
+            <div class="max-w-2xl mx-auto rounded-3xl bg-forest-900 text-ivory-50 p-6 sm:p-8 border border-gold-500/30 space-y-5">
+              <span class="text-xs font-bold text-gold-400 block">استطلاع رأي بلدي</span>
+              <h3 class="font-displayAr font-bold text-xl text-white">${state.poll.questionAr}</h3>
               <div class="space-y-3">
-                ${approvedSuggestions.map(s => `
-                  <div class="p-5 rounded-2xl bg-white border border-ivory-200 flex items-start justify-between gap-4">
-                    <div class="space-y-1.5">
-                      <span class="px-2.5 py-0.5 rounded-full bg-forest-900 text-gold-400 text-[11px] font-bold">${s.serviceCategory}</span>
-                      <h3 class="font-displayAr font-bold text-base text-forest-900">${s.titleAr}</h3>
-                      <p class="text-xs sm:text-sm text-charcoal-600">${s.detailsAr}</p>
-                      <span class="text-[11px] text-charcoal-500 block">بواسطة: ${s.citizenName}</span>
-                    </div>
-                    <button
-                      type="button"
-                      onclick="upvoteSuggestion('${s.id}')"
-                      class="px-3.5 py-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600 text-emerald-700 hover:text-white text-xs font-bold flex flex-col items-center shrink-0 transition-colors"
-                    >
-                      <i data-lucide="thumbs-up" class="w-4 h-4 mb-0.5"></i>
-                      <span>${s.votes || 0}</span>
-                    </button>
-                  </div>
+                ${(state.poll.options || []).map(opt => `
+                  <button
+                    type="button"
+                    onclick="castCitizenPollVote('${opt.id}')"
+                    class="w-full text-right p-3.5 rounded-2xl border border-white/15 bg-forest-950/60 hover:border-gold-500/50 flex items-center justify-between text-xs sm:text-sm font-bold"
+                  >
+                    <span>${opt.labelAr}</span>
+                    <span class="text-gold-400">${opt.votes || 0} صوت</span>
+                  </button>
                 `).join('')}
               </div>
             </div>
-
-            <div class="lg:col-span-5 rounded-3xl bg-forest-900 text-ivory-50 p-6 sm:p-7 border border-gold-500/30 space-y-5">
-              <div class="space-y-1.5">
-                <span class="text-xs font-bold text-gold-400">استطلاع الرأي البلدي المباشر</span>
-                <h3 class="font-displayAr font-bold text-lg sm:text-xl text-white leading-snug">${state.poll.questionAr}</h3>
-              </div>
-
-              <div class="space-y-3">
-                ${(state.poll.options || []).map(opt => {
-                  const pct = totalVotes > 0 ? Math.round(((Number(opt.votes) || 0) / totalVotes) * 100) : 0;
-                  const isChosen = userVotedOption === opt.id;
-                  return `
-                    <button
-                      type="button"
-                      onclick="castCitizenPollVote('${opt.id}')"
-                      class="w-full text-right p-3.5 rounded-2xl border transition-all relative overflow-hidden ${isChosen ? 'border-gold-400 bg-forest-800' : 'border-white/15 bg-forest-950/60 hover:border-gold-500/50'}"
-                    >
-                      <div class="relative z-10 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
-                        <span>${opt.labelAr}</span>
-                        <span class="text-gold-400">${pct}%</span>
-                      </div>
-                      <div class="mt-2 w-full h-2 rounded-full bg-white/10 overflow-hidden">
-                        <div class="h-full bg-gold-500 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
-                      </div>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-
-              <div class="text-xs text-ivory-200/75 flex items-center justify-between pt-1">
-                <span>إجمالي الأصوات المسجلة: ${totalVotes}</span>
-                <span>${state.user ? 'التصويت متاح لحسابك' : 'يتطلب تسجيل الدخول للتصويت'}</span>
-              </div>
-            </div>
-          </div>
-        </section>
+          </section>
+        ` : ''}
       `;
     }
 
-    // =========================================================================
-    // PAGE 2: NEWS
-    // =========================================================================
+    // NEWS PAGE
     function renderNewsPage() {
       if (state.selectedArticleSlug) {
-        const article = state.news.find(n => n.slug === state.selectedArticleSlug) || state.news[0];
-        if (!article) return '';
+        const article = state.news.find(n => n.slug === state.selectedArticleSlug);
+        if (!article) return renderNewsPage();
         const paragraphs = Array.isArray(article.contentAr) ? article.contentAr : [article.contentAr || ''];
 
         return `
           <article class="w-full bg-white min-h-screen pb-14 reveal-up">
-            <div class="relative w-full h-72 sm:h-[460px] bg-forest-950 overflow-hidden">
-              <img src="${article.imageUrl}" alt="${article.titleAr}" class="w-full h-full object-cover opacity-80" />
-              <div class="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/40 to-transparent"></div>
-              <div class="absolute bottom-0 inset-x-0 p-4 sm:p-10 space-y-3">
-                <button type="button" onclick="navigateTo('/news')" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold inline-flex items-center gap-1.5">
-                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                  <span>العودة إلى كافة الأخبار</span>
+            <div class="relative w-full h-64 sm:h-96 bg-forest-950 overflow-hidden">
+              ${article.imageUrl ? `<img src="${article.imageUrl}" alt="${article.titleAr}" class="w-full h-full object-cover opacity-75" />` : ''}
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-950 to-transparent"></div>
+              <div class="absolute bottom-0 inset-x-0 p-6 sm:p-10 space-y-2">
+                <button type="button" onclick="navigateTo('/news')" class="px-3.5 py-1.5 rounded-xl bg-white/20 text-white text-xs font-bold mb-2 inline-flex items-center gap-1">
+                  ← العودة للأخبار
                 </button>
-                <div class="flex items-center gap-3 text-xs font-bold text-gold-400">
-                  <span>${article.category}</span>
-                  <span>•</span>
-                  <span>${article.date}</span>
-                </div>
-                <h1 class="font-displayAr font-black text-2xl sm:text-4xl lg:text-5xl text-white leading-tight w-full">
-                  ${article.titleAr}
-                </h1>
+                <div class="text-xs font-bold text-gold-400">${article.category || ''} • ${article.date || ''}</div>
+                <h1 class="font-displayAr font-black text-2xl sm:text-4xl text-white">${article.titleAr}</h1>
               </div>
             </div>
-
-            <div class="w-full px-4 sm:px-10 lg:px-14 pt-8 space-y-5 text-base sm:text-lg text-charcoal-800 leading-loose">
-              <p class="font-bold text-forest-900 text-lg sm:text-xl border-r-4 border-gold-500 pr-4">
-                ${article.excerptAr}
-              </p>
-              ${paragraphs.map(p => `<p class="w-full">${p}</p>`).join('')}
+            <div class="w-full max-w-4xl px-4 sm:px-10 pt-8 space-y-4 text-base sm:text-lg text-charcoal-800 leading-loose">
+              ${paragraphs.map(p => `<p>${p}</p>`).join('')}
             </div>
           </article>
         `;
       }
 
-      const filtered = state.newsSectorFilter === 'all'
-        ? state.news
-        : state.news.filter(n => n.sectorSlug === state.newsSectorFilter || n.category === state.newsSectorFilter);
-
       return `
-        <section class="w-full px-3 sm:px-8 lg:px-12 py-10 space-y-8 reveal-up">
-          <div class="space-y-2">
-            <span class="text-xs font-bold text-emerald-700">البوابة الإعلامية لبلدية العفرون</span>
-            <h1 class="font-displayAr font-black text-3xl sm:text-4xl text-forest-900">الأخبار والبيانات الرسمية</h1>
+        <section class="w-full px-3 sm:px-8 lg:px-12 py-10 space-y-6 reveal-up">
+          <div class="space-y-1">
+            <span class="text-xs font-bold text-emerald-700">المركز الإعلامي</span>
+            <h1 class="font-displayAr font-black text-3xl sm:text-4xl text-forest-900">الأخبار والبيانات البلدية</h1>
           </div>
 
-          <div class="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onclick="state.newsSectorFilter='all'; renderPortal();"
-              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors ${state.newsSectorFilter === 'all' ? 'bg-forest-900 text-gold-400' : 'bg-white border border-ivory-200 text-charcoal-700 hover:bg-ivory-100'}"
-            >
-              جميع الأخبار
-            </button>
-            ${state.sectors.map(sec => `
-              <button
-                type="button"
-                onclick="state.newsSectorFilter='${sec.slug}'; renderPortal();"
-                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors ${state.newsSectorFilter === sec.slug ? 'bg-forest-900 text-gold-400' : 'bg-white border border-ivory-200 text-charcoal-700 hover:bg-ivory-100'}"
-              >
-                ${sec.titleAr}
-              </button>
-            `).join('')}
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            ${filtered.length === 0 ? `
-              <div class="col-span-full p-10 rounded-3xl bg-white border border-ivory-200 text-center text-sm text-charcoal-500">
-                لا توجد أخبار منشورة حالياً ضمن هذا المجال.
-              </div>
-            ` : filtered.map(n => `
-              <article
-                onclick="navigateTo('/news', '${n.slug}')"
-                class="rounded-3xl bg-white border border-ivory-200 overflow-hidden cursor-pointer group flex flex-col justify-between shadow-sm"
-              >
-                <div>
-                  <div class="h-52 overflow-hidden bg-forest-950">
-                    <img src="${n.imageUrl}" alt="${n.titleAr}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  </div>
-                  <div class="p-5 space-y-2.5">
-                    <div class="flex items-center justify-between text-xs font-bold">
-                      <span class="text-emerald-700">${n.category}</span>
-                      <span class="text-charcoal-500">${n.date}</span>
+          ${state.news.length === 0 ? `
+            <div class="p-10 rounded-3xl bg-white border border-ivory-200 text-center text-charcoal-500 text-sm">
+              لا توجد أخبار منشورة حالياً من مصالح بلدية العفرون.
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${state.news.map(n => `
+                <article
+                  onclick="navigateTo('/news', '${n.slug}')"
+                  class="rounded-3xl bg-white border border-ivory-200 overflow-hidden cursor-pointer group flex flex-col justify-between shadow-sm"
+                >
+                  <div>
+                    ${n.imageUrl ? `
+                      <div class="h-48 overflow-hidden bg-forest-950">
+                        <img src="${n.imageUrl}" alt="${n.titleAr}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                      </div>
+                    ` : ''}
+                    <div class="p-5 space-y-2">
+                      <div class="text-xs text-charcoal-500 font-bold">${n.date || ''}</div>
+                      <h2 class="font-displayAr font-bold text-lg text-forest-900 group-hover:text-emerald-700">${n.titleAr}</h2>
+                      <p class="text-xs sm:text-sm text-charcoal-600 line-clamp-3">${n.excerptAr || ''}</p>
                     </div>
-                    <h2 class="font-displayAr font-bold text-lg text-forest-900 group-hover:text-emerald-700 transition-colors">${n.titleAr}</h2>
-                    <p class="text-xs sm:text-sm text-charcoal-600 line-clamp-3">${n.excerptAr}</p>
                   </div>
-                </div>
-                <div class="px-5 pb-5">
-                  <span class="text-xs font-bold text-forest-900 inline-flex items-center gap-1">
-                    <span>قراءة المقال كاملاً</span>
-                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                  </span>
-                </div>
-              </article>
-            `).join('')}
-          </div>
+                </article>
+              `).join('')}
+            </div>
+          `}
         </section>
       `;
     }
 
-    // =========================================================================
-    // PAGE 3: SECTORS
-    // =========================================================================
+    // SECTORS PAGE
     function renderAllSectorsPage() {
       return `
-        <section class="w-full px-3 sm:px-8 lg:px-12 py-10 space-y-8 reveal-up">
-          <div class="space-y-2">
-            <span class="text-xs font-bold text-emerald-700">الهيكلة القطاعية لبلدية العفرون</span>
-            <h1 class="font-displayAr font-black text-3xl sm:text-4xl text-forest-900">جميع مجالات النشاط البلدي</h1>
+        <section class="w-full px-3 sm:px-8 lg:px-12 py-10 space-y-6 reveal-up">
+          <div class="space-y-1">
+            <span class="text-xs font-bold text-emerald-700">هياكل البلدية</span>
+            <h1 class="font-displayAr font-black text-3xl sm:text-4xl text-forest-900">جميع المجالات والقطاعات</h1>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            ${state.sectors.map(sec => `
-              <button
-                type="button"
-                onclick="navigateTo('/${sec.slug}')"
-                class="rounded-3xl bg-gradient-to-l from-forest-900 via-forest-800 to-emerald-700 text-white p-6 text-right border border-gold-500/30 hover:border-gold-400 transition-all flex items-center justify-between gap-4 shadow-md"
-              >
-                <div class="space-y-2">
-                  <h2 class="font-displayAr font-bold text-xl text-white">${sec.titleAr}</h2>
-                  <p class="text-xs sm:text-sm text-ivory-100/85 leading-relaxed">${sec.shortAr}</p>
-                  <span class="inline-block pt-1 text-xs font-bold text-gold-400">استكشاف المشاريع والبرنامج ←</span>
-                </div>
-                <div class="w-14 h-14 rounded-2xl bg-white/15 text-gold-400 flex items-center justify-center shrink-0">
-                  <i data-lucide="${sec.icon || 'layers'}" class="w-7 h-7"></i>
-                </div>
-              </button>
-            `).join('')}
-          </div>
+          ${state.sectors.length === 0 ? `
+            <div class="p-10 rounded-3xl bg-white border border-ivory-200 text-center text-charcoal-500 text-sm">
+              لم يتم تسجيل أي قطاعات بعد.
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${state.sectors.map(sec => `
+                <button
+                  type="button"
+                  onclick="navigateTo('/${sec.slug}')"
+                  class="rounded-3xl bg-gradient-to-l from-forest-900 to-forest-800 text-white p-6 text-right border border-gold-500/30 hover:border-gold-400 transition-all flex items-center justify-between gap-4 shadow-sm"
+                >
+                  <div class="space-y-2">
+                    <h2 class="font-displayAr font-bold text-xl text-white">${sec.titleAr}</h2>
+                    <p class="text-xs text-ivory-100/80 leading-relaxed">${sec.shortAr || ''}</p>
+                  </div>
+                  <div class="w-12 h-12 rounded-2xl bg-white/10 text-gold-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="${sec.icon || 'layers'}" class="w-6 h-6"></i>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          `}
         </section>
       `;
     }
 
     function renderSingleSectorPage(sector) {
-      const projects = sector.projects || [
-        { title: 'برنامج التهيئة والتحديث القطاعي 2026', status: 'قيد التنفيذ', date: '2026' }
-      ];
-      const timeline = sector.timeline || [
-        { phase: 'المرحلة الأولى', detail: 'دراسة الاحتياجات وبرمجة العمليات' },
-        { phase: 'المرحلة الثانية', detail: 'التنفيذ الميداني والمتابعة التقنية' }
-      ];
-      const sectorNews = state.news.filter(n => n.sectorSlug === sector.slug);
-
       return `
         <section class="w-full pb-14 reveal-up">
-          <div class="w-full bg-gradient-to-l from-forest-950 via-forest-900 to-emerald-700 text-white px-4 sm:px-10 lg:px-14 py-12 space-y-4">
-            <button type="button" onclick="navigateTo('/sectors')" class="px-3.5 py-1.5 rounded-xl bg-white/15 text-xs font-bold inline-flex items-center gap-1.5">
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              <span>كل المجالات</span>
+          <div class="w-full bg-forest-900 text-white px-4 sm:px-10 py-12 space-y-3">
+            <button type="button" onclick="navigateTo('/sectors')" class="px-3 py-1 rounded-xl bg-white/10 text-xs font-bold inline-flex items-center gap-1">
+              ← كل المجالات
             </button>
             <h1 class="font-displayAr font-black text-3xl sm:text-5xl text-white">${sector.titleAr}</h1>
-            <p class="text-sm sm:text-lg text-ivory-100/90 max-w-4xl leading-relaxed">${sector.descAr}</p>
+            <p class="text-sm sm:text-base text-ivory-100/90 max-w-3xl leading-relaxed">${sector.descAr || sector.shortAr || ''}</p>
           </div>
-
-          <div class="w-full px-3 sm:px-8 lg:px-12 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div class="lg:col-span-7 space-y-4">
-              <h2 class="font-displayAr font-bold text-xl text-forest-900">المشاريع والعمليات المسجلة في القطاع</h2>
-              <div class="space-y-3">
-                ${projects.map(p => `
-                  <div class="p-5 rounded-2xl bg-white border border-ivory-200 flex items-center justify-between gap-4">
-                    <div>
-                      <h3 class="font-bold text-base text-forest-900">${p.title}</h3>
-                      <span class="text-xs text-charcoal-500">السنة المالية: ${p.date}</span>
-                    </div>
-                    <span class="px-3 py-1 rounded-full bg-emerald-600/15 text-emerald-700 text-xs font-bold shrink-0">${p.status}</span>
-                  </div>
-                `).join('')}
-              </div>
-
-              ${sectorNews.length > 0 ? `
-                <div class="pt-6 space-y-3">
-                  <h3 class="font-displayAr font-bold text-lg text-forest-900">أخبار مرتبطة بمجال ${sector.titleAr}</h3>
-                  ${sectorNews.map(n => `
-                    <div onclick="navigateTo('/news', '${n.slug}')" class="p-4 rounded-2xl bg-white border border-ivory-200 cursor-pointer hover:border-forest-900/40">
-                      <span class="text-xs text-gold-600 font-bold">${n.date}</span>
-                      <h4 class="font-bold text-sm sm:text-base text-forest-900">${n.titleAr}</h4>
+          <div class="w-full px-4 sm:px-10 pt-8">
+            <div class="p-6 rounded-3xl bg-white border border-ivory-200">
+              <h2 class="font-displayAr font-bold text-lg text-forest-900 mb-3">مشاريع القطاع</h2>
+              ${(!sector.projects || sector.projects.length === 0) ? `
+                <p class="text-xs text-charcoal-500">لا توجد مشاريع مضافة حالياً في هذا المجال.</p>
+              ` : `
+                <div class="space-y-2">
+                  ${sector.projects.map(p => `
+                    <div class="p-4 rounded-xl bg-ivory-50 border border-ivory-200 flex items-center justify-between text-xs sm:text-sm">
+                      <span class="font-bold text-forest-900">${p.title}</span>
+                      <span class="px-3 py-1 rounded-full bg-emerald-600/15 text-emerald-700 font-bold">${p.status}</span>
                     </div>
                   `).join('')}
                 </div>
-              ` : ''}
-            </div>
-
-            <div class="lg:col-span-5 rounded-3xl bg-ivory-100 border border-ivory-200 p-6 space-y-4">
-              <h2 class="font-displayAr font-bold text-xl text-forest-900">المخطط الزمني للقطاع</h2>
-              <div class="space-y-4 border-r-2 border-gold-500 pr-4">
-                ${timeline.map(t => `
-                  <div class="space-y-1">
-                    <span class="text-xs font-bold text-emerald-700">${t.phase}</span>
-                    <p class="text-sm text-charcoal-800 font-semibold">${t.detail}</p>
-                  </div>
-                `).join('')}
-              </div>
+              `}
             </div>
           </div>
         </section>
       `;
     }
 
-    // =========================================================================
-    // PAGE 4: REPORT
-    // =========================================================================
+    // REPORT PAGE
     function renderReportPage() {
       if (!state.user) {
         return `
           <section class="w-full px-3 sm:px-8 py-16 flex justify-center reveal-up">
-            <div class="w-full max-w-xl rounded-3xl bg-white border border-ivory-200 p-8 text-center space-y-4 shadow-sm">
+            <div class="w-full max-w-md rounded-3xl bg-white border border-ivory-200 p-8 text-center space-y-4 shadow-sm">
               <div class="w-14 h-14 rounded-2xl bg-rose-600/15 text-rose-600 flex items-center justify-center mx-auto">
                 <i data-lucide="lock" class="w-7 h-7"></i>
               </div>
-              <h1 class="font-displayAr font-extrabold text-2xl text-forest-900">بوابة التبليغ الحضري مخصصة للمسجلين</h1>
-              <p class="text-sm text-charcoal-600 leading-relaxed">
-                لضمان جدية التبليغات ومتابعتها الميدانية، يرجى تسجيل الدخول بحساب المواطن الخاص بك أو إنشاء حساب جديد في ثوانٍ.
+              <h1 class="font-displayAr font-extrabold text-2xl text-forest-900">التبليغ الحضري</h1>
+              <p class="text-xs text-charcoal-600 leading-relaxed">
+                يتطلب تقديم بلاغ حضري تسجيل الدخول أولاً لضمان مصداقية التبليغات ومتابعتها.
               </p>
-              <button type="button" onclick="navigateTo('/citizen')" class="px-6 py-3 rounded-xl bg-forest-900 text-gold-400 text-sm font-bold">
-                تسجيل الدخول أو إنشاء حساب
+              <button type="button" onclick="navigateTo('/citizen')" class="px-6 py-3 rounded-xl bg-forest-900 text-gold-400 text-xs font-bold">
+                تسجيل الدخول / فتح حساب
               </button>
             </div>
           </section>
@@ -2346,176 +1831,171 @@
       }
 
       return `
-        <section class="w-full px-3 sm:px-8 lg:px-12 py-10 space-y-8 reveal-up">
-          <div class="space-y-2">
-            <span class="text-xs font-bold text-rose-600">التدخل السريع والمراقبة الحضرية</span>
-            <h1 class="font-displayAr font-black text-3xl sm:text-4xl text-forest-900">التبليغ عن انشغال أو عطب حضري</h1>
-            <p class="text-sm text-charcoal-600">أرسل إشعاراً فورياً للمصالح التقنية مدعماً بالموقع الجغرافي وصورة ميدانية مضغوطة تلقائياً.</p>
+        <section class="w-full px-3 sm:px-8 lg:px-12 py-10 space-y-6 reveal-up">
+          <div class="space-y-1">
+            <span class="text-xs font-bold text-rose-600">المعاينة والتدخل</span>
+            <h1 class="font-displayAr font-black text-3xl text-forest-900">التبليغ عن انشغال حضري</h1>
+            <p class="text-xs text-charcoal-600">ملاحظة تنظيمية: يُسمح لكل مواطن بتقديم تبليغ حضري واحد فقط كل شهر (30 يوماً).</p>
           </div>
 
-          <form onsubmit="submitUrbanReportForm(event)" class="w-full rounded-3xl bg-white border border-ivory-200 p-5 sm:p-8 space-y-5 shadow-sm">
+          <form onsubmit="submitUrbanReportForm(event)" class="w-full rounded-3xl bg-white border border-ivory-200 p-6 sm:p-8 space-y-4 shadow-sm">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label class="block text-xs font-bold text-charcoal-800 mb-1.5">طبيعة التبليغ *</label>
-                <select id="report-type" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm font-semibold">
-                  <option value="عطب في الإنارة العمومية">عطب في الإنارة العمومية</option>
-                  <option value="تدهور الطريق أو الرصيف">تدهور الطريق أو الرصيف</option>
-                  <option value="تراكم النفايات أو نقطة سوداء">تراكم النفايات أو نقطة سوداء</option>
+                <label class="block text-xs font-bold mb-1">نوع الانشغال *</label>
+                <select id="report-type" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm">
+                  <option value="عطب إنارة عمومية">عطب إنارة عمومية</option>
+                  <option value="تدهور الطريق / الرصيف">تدهور الطريق / الرصيف</option>
+                  <option value="تراكم النفايات">تراكم النفايات</option>
                   <option value="تسرب مياه أو انسداد بالوعة">تسرب مياه أو انسداد بالوعة</option>
-                  <option value="انشغال حضري آخر">انشغال حضري آخر</option>
+                  <option value="انشغال آخر">انشغال آخر</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-bold text-charcoal-800 mb-1.5">الحي أو الشارع المعني *</label>
-                <input type="text" id="report-location" required placeholder="مثال: حي 200 مسكن / وسط المدينة" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm" />
+                <label class="block text-xs font-bold mb-1">الحي أو المكان *</label>
+                <input type="text" id="report-location" required placeholder="مثال: وسط المدينة" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-charcoal-800 mb-1.5">رقم الهاتف *</label>
+                <label class="block text-xs font-bold mb-1">رقم الهاتف للتواصل *</label>
                 <input type="tel" id="report-phone" value="${state.userProfile?.phone || ''}" required placeholder="05XX XX XX XX" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
               <div>
-                <label class="block text-xs font-bold text-charcoal-800 mb-1.5">الإحداثيات الجغرافية (GPS)</label>
+                <label class="block text-xs font-bold mb-1">الإحداثيات الجغرافية (اختياري)</label>
                 <div class="flex gap-2">
-                  <input type="text" id="report-coords" readonly placeholder="اضغط على زر تحديد الموقع" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-xs" />
-                  <button type="button" onclick="detectCitizenGPS()" class="px-4 py-3 rounded-xl bg-forest-900 text-gold-400 text-xs font-bold shrink-0 flex items-center gap-1.5">
-                    <i data-lucide="map-pin" class="w-4 h-4"></i>
-                    <span>تحديد موقعي</span>
+                  <input type="text" id="report-coords" readonly placeholder="اضغط زر تحديد الموقع" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-xs" />
+                  <button type="button" onclick="detectCitizenGPS()" class="px-4 py-3 rounded-xl bg-forest-900 text-gold-400 text-xs font-bold shrink-0">
+                    تحديد موقعي
                   </button>
                 </div>
               </div>
-
               <div>
-                <label class="block text-xs font-bold text-charcoal-800 mb-1.5">إرفاق صورة ميدانية (تُضغط تلقائياً)</label>
+                <label class="block text-xs font-bold mb-1">إرفاق صورة ميدانية (تُضغط تلقائياً)</label>
                 <input type="file" accept="image/*" onchange="handleReportImageChange(this)" class="w-full px-3 py-2.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs" />
               </div>
             </div>
 
             <div>
-              <p id="report-image-status" class="text-xs font-bold text-emerald-700 mb-2"></p>
-              <img id="report-image-preview" src="" alt="معاينة الصورة المضغوطة" class="hidden h-40 rounded-2xl border border-ivory-300 object-cover" />
+              <p id="report-image-status" class="text-xs font-bold text-emerald-700 mb-1"></p>
+              <img id="report-image-preview" src="" alt="معاينة" class="hidden h-36 rounded-xl border border-ivory-300 object-cover" />
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-charcoal-800 mb-1.5">وصف تفصيلي للانشغال *</label>
-              <textarea id="report-desc" rows="4" required placeholder="اشرح موقع العطب وحالته بدقة لتسهيل تدخل الفرق التقنية..." class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm"></textarea>
+              <label class="block text-xs font-bold mb-1">وصف الانشغال *</label>
+              <textarea id="report-desc" rows="3" required placeholder="وضح العطب بدقة لتسهيل تدخل المصالح التقنية..." class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm"></textarea>
             </div>
 
-            <button type="submit" class="px-8 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition-colors">
-              إرسال التبليغ الحضري الآن
+            <button type="submit" class="px-7 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">
+              إرسال التبليغ الآن
             </button>
           </form>
         </section>
       `;
     }
 
-    // =========================================================================
-    // PAGE 5: JOBS
-    // =========================================================================
+    // JOBS PAGE
     function renderJobsPage() {
       return `
-        <section class="w-full px-3 sm:px-8 lg:px-12 py-10 space-y-8 reveal-up">
-          <div class="space-y-2">
-            <span class="text-xs font-bold text-emerald-700">الموارد البشرية والتوظيف العمومي</span>
-            <h1 class="font-displayAr font-black text-3xl sm:text-4xl text-forest-900">مسابقات وعروض التوظيف بالبلدية</h1>
-            <p class="text-sm text-charcoal-600">يمكن للمواطنين المسجلين إيداع ملفات ترشحهم إلكترونياً مرفقة بالسيرة الذاتية.</p>
+        <section class="w-full px-3 sm:px-8 lg:px-12 py-10 space-y-6 reveal-up">
+          <div class="space-y-1">
+            <span class="text-xs font-bold text-emerald-700">التوظيف العمومي</span>
+            <h1 class="font-displayAr font-black text-3xl sm:text-4xl text-forest-900">عروض ومسابقات التوظيف</h1>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            ${state.jobs.map(job => `
-              <div class="rounded-3xl bg-white border border-ivory-200 p-6 flex flex-col justify-between gap-5 shadow-sm">
-                <div class="space-y-3">
-                  <div class="flex items-center justify-between gap-2 text-xs font-bold">
-                    <span class="px-3 py-1 rounded-full bg-forest-900 text-gold-400">${job.contractType}</span>
-                    <span class="text-rose-600">آخر أجل: ${job.deadline}</span>
+          ${state.jobs.length === 0 ? `
+            <div class="p-10 rounded-3xl bg-white border border-ivory-200 text-center text-charcoal-500 text-sm">
+              لا توجد عروض أو مسابقات توظيف مفتوحة حالياً بالبلدية.
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${state.jobs.map(job => `
+                <div class="rounded-3xl bg-white border border-ivory-200 p-6 flex flex-col justify-between gap-4 shadow-sm">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                      <span class="px-3 py-1 rounded-full bg-forest-900 text-gold-400">${job.contractType || 'مسابقة'}</span>
+                      <span class="text-rose-600">آخر أجل: ${job.deadline || ''}</span>
+                    </div>
+                    <h2 class="font-displayAr font-bold text-xl text-forest-900">${job.titleAr}</h2>
+                    <p class="text-xs text-charcoal-600 leading-relaxed">${job.requirementsAr || ''}</p>
                   </div>
-                  <h2 class="font-displayAr font-extrabold text-xl text-forest-900">${job.titleAr}</h2>
-                  <div class="text-xs text-charcoal-600 space-y-1">
-                    <div><strong>المصلحة:</strong> ${job.department}</div>
-                    <div><strong>عدد المناصب:</strong> ${job.positions} منصب</div>
-                    <div><strong>الشروط المطلوبة:</strong> ${job.requirementsAr}</div>
-                  </div>
+                  <button
+                    type="button"
+                    onclick="openJobApplyModal('${job.id}', '${(job.titleAr || '').replace(/'/g, '')}')"
+                    class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                  >
+                    إيداع ملف الترشح
+                  </button>
                 </div>
-
-                <button
-                  type="button"
-                  onclick="openJobApplyModal('${job.id}', '${job.titleAr.replace(/'/g, '')}')"
-                  class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors"
-                >
-                  <i data-lucide="file-up" class="w-4 h-4"></i>
-                  <span>إيداع ملف الترشح (رفع السيرة الذاتية)</span>
-                </button>
-              </div>
-            `).join('')}
-          </div>
+              `).join('')}
+            </div>
+          `}
         </section>
       `;
     }
 
-    // =========================================================================
-    // PAGE 6: SUGGESTIONS
-    // =========================================================================
+    // SUGGESTIONS PAGE
     function renderSuggestionsPage() {
-      const publishedSuggestions = state.suggestions.filter(s => s.published !== false);
+      const published = state.suggestions.filter(s => s.published !== false);
 
       return `
-        <section class="w-full px-3 sm:px-8 lg:px-12 py-10 space-y-8 reveal-up">
-          <div class="space-y-2">
-            <span class="text-xs font-bold text-emerald-700">فضاء الأفكار والمبادرات المحلية</span>
-            <h1 class="font-displayAr font-black text-3xl sm:text-4xl text-forest-900">اقتراحات المواطنين لتطوير الخدمات</h1>
+        <section class="w-full px-3 sm:px-8 lg:px-12 py-10 space-y-6 reveal-up">
+          <div class="space-y-1">
+            <span class="text-xs font-bold text-emerald-700">المشاركة المواطنية</span>
+            <h1 class="font-displayAr font-black text-3xl text-forest-900">اقتراحات ومبادرات المواطنين</h1>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div class="lg:col-span-5">
               ${state.user ? `
-                <form onsubmit="submitCitizenSuggestion(event)" class="rounded-3xl bg-white border border-ivory-200 p-6 space-y-4 shadow-sm">
-                  <h2 class="font-displayAr font-bold text-lg text-forest-900">تقديم اقتراح جديد</h2>
+                <form onsubmit="submitCitizenSuggestion(event)" class="rounded-3xl bg-white border border-ivory-200 p-6 space-y-3 shadow-sm">
+                  <h2 class="font-displayAr font-bold text-base text-forest-900">تقديم فكرة أو اقتراح</h2>
                   <div>
-                    <label class="block text-xs font-bold mb-1">المجال المعني *</label>
-                    <select id="sug-category" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm">
-                      ${state.sectors.map(s => `<option value="${s.titleAr}">${s.titleAr}</option>`).join('')}
+                    <label class="block text-xs font-bold mb-1">المجال *</label>
+                    <select id="sug-category" class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs">
+                      ${state.sectors.length > 0 ? state.sectors.map(s => `<option value="${s.titleAr}">${s.titleAr}</option>`).join('') : '<option value="عام">تطوير الخدمات البلدية</option>'}
                     </select>
                   </div>
                   <div>
                     <label class="block text-xs font-bold mb-1">عنوان المقترح *</label>
-                    <input type="text" id="sug-title" required placeholder="عنوان موجز وواضح للفكرة" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm" />
+                    <input type="text" id="sug-title" required placeholder="عنوان المقترح" class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs" />
                   </div>
                   <div>
-                    <label class="block text-xs font-bold mb-1">تفاصيل المقترح وأثره الإيجابي *</label>
-                    <textarea id="sug-details" rows="4" required placeholder="اشرح فكرتك وكيفية تطبيقها لتحسين الخدمة العمومية..." class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm"></textarea>
+                    <label class="block text-xs font-bold mb-1">تفاصيل المقترح *</label>
+                    <textarea id="sug-details" rows="3" required placeholder="اشرح الفكرة..." class="w-full px-4 py-2.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs"></textarea>
                   </div>
-                  <button type="submit" class="w-full py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-gold-400 text-sm font-bold">
-                    إرسال الاقتراح للمراجعة
+                  <button type="submit" class="w-full py-3 rounded-xl bg-forest-900 text-gold-400 text-xs font-bold">
+                    إرسال المقترح
                   </button>
                 </form>
               ` : `
-                <div class="rounded-3xl bg-white border border-ivory-200 p-6 text-center space-y-3">
-                  <h2 class="font-displayAr font-bold text-lg text-forest-900">سجّل دخولك لتقديم اقتراح</h2>
-                  <p class="text-xs text-charcoal-600">تقديم الاقتراحات وتأييدها متاح حصرياً لأصحاب الحسابات المسجلة.</p>
+                <div class="rounded-3xl bg-white border border-ivory-200 p-6 text-center space-y-2">
+                  <p class="text-xs text-charcoal-600">سجل الدخول للمشاركة بتقديم مقترح وتأييد الأفكار</p>
                   <button type="button" onclick="navigateTo('/citizen')" class="px-5 py-2.5 rounded-xl bg-forest-900 text-gold-400 text-xs font-bold">تسجيل الدخول</button>
                 </div>
               `}
             </div>
 
-            <div class="lg:col-span-7 space-y-4">
-              <h2 class="font-displayAr font-bold text-lg text-forest-900">المقترحات المعتمدة والمنشورة (${publishedSuggestions.length})</h2>
-              ${publishedSuggestions.map(s => `
+            <div class="lg:col-span-7 space-y-3">
+              ${published.length === 0 ? `
+                <div class="p-8 rounded-3xl bg-white border border-ivory-200 text-center text-charcoal-500 text-sm">
+                  لا توجد مقترحات منشورة حالياً.
+                </div>
+              ` : published.map(s => `
                 <div class="rounded-2xl bg-white border border-ivory-200 p-5 flex items-start justify-between gap-4 shadow-sm">
-                  <div class="space-y-2">
-                    <span class="px-3 py-0.5 rounded-full bg-forest-900 text-gold-400 text-xs font-bold">${s.serviceCategory}</span>
-                    <h3 class="font-displayAr font-bold text-lg text-forest-900">${s.titleAr}</h3>
-                    <p class="text-sm text-charcoal-600 leading-relaxed">${s.detailsAr}</p>
-                    <span class="text-xs text-charcoal-500 block">صاحب المقترح: ${s.citizenName}</span>
+                  <div class="space-y-1">
+                    <span class="px-2.5 py-0.5 rounded-full bg-forest-900 text-gold-400 text-[11px] font-bold">${s.serviceCategory}</span>
+                    <h3 class="font-displayAr font-bold text-base text-forest-900">${s.titleAr}</h3>
+                    <p class="text-xs text-charcoal-600 leading-relaxed">${s.detailsAr}</p>
+                    <span class="text-[11px] text-charcoal-400 block pt-1">صاحب الفكرة: ${s.citizenName}</span>
                   </div>
                   <button
                     type="button"
                     onclick="upvoteSuggestion('${s.id}')"
-                    class="px-4 py-2.5 rounded-xl bg-emerald-600/15 hover:bg-emerald-600 text-emerald-700 hover:text-white text-xs font-bold flex flex-col items-center shrink-0 transition-colors"
+                    class="px-3.5 py-2 rounded-xl bg-emerald-600/15 text-emerald-700 hover:bg-emerald-600 hover:text-white text-xs font-bold flex flex-col items-center shrink-0 transition-colors"
                   >
-                    <i data-lucide="thumbs-up" class="w-4 h-4 mb-1"></i>
-                    <span>تأييد (${s.votes || 0})</span>
+                    <i data-lucide="thumbs-up" class="w-4 h-4 mb-0.5"></i>
+                    <span>${s.votes || 0}</span>
                   </button>
                 </div>
               `).join('')}
@@ -2526,8 +2006,134 @@
     }
 
     // =========================================================================
-    // PAGE 7: CITIZEN PORTAL
+    // CALENDAR RENDERER FOR APPOINTMENTS (RED & GREEN DAYS ONLY)
     // =========================================================================
+    function renderAppointmentCalendar() {
+      const year = state.calendarYear;
+      const month = state.calendarMonth;
+
+      const monthNames = [
+        'جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان',
+        'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+      ];
+      const dayNames = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+
+      const firstDayIndex = new Date(year, month, 1).getDay();
+      const totalDays = new Date(year, month + 1, 0).getDate();
+
+      const pad = (n) => String(n).padStart(2, '0');
+
+      let daysHtml = '';
+      // أيام فارغة قبل أول يوم في الشهر
+      for (let i = 0; i < firstDayIndex; i++) {
+        daysHtml += `<div class="p-2 sm:p-3 rounded-2xl bg-transparent"></div>`;
+      }
+
+      for (let day = 1; day <= totalDays; day++) {
+        const status = evaluateDayStatus(year, month, day);
+        const isCurrentSelected = state.selectedBookingDate === status.dateStr;
+
+        if (status.isGreen) {
+          // يوم أخضر ومتاح للاختيار
+          daysHtml += `
+            <button
+              type="button"
+              onclick="selectAppointmentDate('${status.dateStr}')"
+              class="relative p-2 sm:p-3 rounded-2xl flex flex-col items-center justify-between min-h-[64px] sm:min-h-[74px] transition-all cursor-pointer font-bold ${
+                isCurrentSelected
+                  ? 'bg-emerald-700 text-white ring-4 ring-gold-400 shadow-lg scale-105'
+                  : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+              }"
+            >
+              <span class="text-xs sm:text-sm">${day}</span>
+              <span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded-md mt-1 leading-tight">متاح (${status.remaining})</span>
+            </button>
+          `;
+        } else {
+          // يوم أحمر وغير متاح (سواء لم يحدده رئيس البلدية أو اكتمل أو في الماضي)
+          daysHtml += `
+            <div
+              class="relative p-2 sm:p-3 rounded-2xl flex flex-col items-center justify-between min-h-[64px] sm:min-h-[74px] bg-rose-50 border border-rose-200/80 text-rose-500/80 cursor-not-allowed select-none"
+              title="${status.reason}"
+            >
+              <span class="text-xs sm:text-sm font-semibold">${day}</span>
+              <span class="text-[9px] text-rose-600 font-bold bg-rose-100/80 px-1.5 py-0.5 rounded mt-1 leading-tight">
+                ${status.reason}
+              </span>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="rounded-3xl bg-ivory-50 border border-ivory-300 p-4 sm:p-6 space-y-4">
+          <!-- Calendar Header -->
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-displayAr font-extrabold text-base sm:text-lg text-forest-900">
+                ${monthNames[month]} ${year}
+              </h3>
+              <p class="text-[11px] text-charcoal-500">الأيام الخضراء فقط هي المحددة من رئيس البلدية والمتاحة للحجز</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                onclick="changeCalendarMonth(-1)"
+                class="w-9 h-9 rounded-xl bg-white border border-ivory-300 text-forest-900 hover:bg-ivory-200 flex items-center justify-center font-bold"
+                title="الشهر السابق"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                onclick="changeCalendarMonth(1)"
+                class="w-9 h-9 rounded-xl bg-white border border-ivory-300 text-forest-900 hover:bg-ivory-200 flex items-center justify-center font-bold"
+                title="الشهر القادم"
+              >
+                ›
+              </button>
+            </div>
+          </div>
+
+          <!-- Color Indicator Legend -->
+          <div class="flex flex-wrap items-center gap-4 text-xs font-bold pt-1 border-t border-ivory-200">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-md bg-emerald-600 border border-emerald-500"></span>
+              <span class="text-emerald-800">أخضر: متاح للحجز (محدد من رئيس البلدية)</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-md bg-rose-200 border border-rose-300"></span>
+              <span class="text-rose-700">أحمر: غير متاح أو اكتملت أماكنه (ممنوع الاختيار)</span>
+            </div>
+          </div>
+
+          <!-- Weekday Labels -->
+          <div class="grid grid-cols-7 gap-1.5 sm:gap-2 text-center text-[11px] font-bold text-charcoal-600">
+            ${dayNames.map(d => `<div class="py-1">${d}</div>`).join('')}
+          </div>
+
+          <!-- Days Grid -->
+          <div class="grid grid-cols-7 gap-1.5 sm:gap-2">
+            ${daysHtml}
+          </div>
+
+          <!-- Selected Date Indicator -->
+          <div class="pt-2 text-xs font-bold text-center">
+            ${state.selectedBookingDate ? `
+              <div class="p-3 rounded-2xl bg-emerald-600/15 border border-emerald-600/30 text-emerald-800">
+                تم اختيار تاريخ الموعد: <strong>${state.selectedBookingDate}</strong>
+              </div>
+            ` : `
+              <div class="text-rose-600 font-semibold">
+                * اضغط على أي يوم أخضر متاح أعلاه لتأكيد تاريخ الموعد
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // CITIZEN PORTAL PAGE
     function renderCitizenPortalPage() {
       if (!state.user) {
         return `
@@ -2535,15 +2141,15 @@
             <div class="w-full max-w-lg rounded-3xl bg-white border border-ivory-200 overflow-hidden shadow-lg">
               <div class="p-6 bg-forest-900 text-white text-center space-y-1">
                 <h1 class="font-displayAr font-extrabold text-2xl">فضاء المواطن الرقمي</h1>
-                <p class="text-xs text-gold-400">حجز المواعيد، متابعة الشكاوى والتبليغات، وإيداع ملفات التوظيف</p>
+                <p class="text-xs text-gold-400">حجز المواعيد، متابعة الشكاوى والتبليغات</p>
               </div>
 
               <div class="p-6 space-y-5">
                 <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-ivory-100">
-                  <button type="button" onclick="switchAuthMode('login')" class="py-2.5 rounded-xl text-xs font-bold transition-colors ${state.authMode === 'login' ? 'bg-forest-900 text-gold-400' : 'text-charcoal-700'}">
+                  <button type="button" onclick="switchAuthMode('login')" class="py-2.5 rounded-xl text-xs font-bold ${state.authMode === 'login' ? 'bg-forest-900 text-gold-400' : 'text-charcoal-700'}">
                     تسجيل الدخول
                   </button>
-                  <button type="button" onclick="switchAuthMode('register')" class="py-2.5 rounded-xl text-xs font-bold transition-colors ${state.authMode === 'register' ? 'bg-forest-900 text-gold-400' : 'text-charcoal-700'}">
+                  <button type="button" onclick="switchAuthMode('register')" class="py-2.5 rounded-xl text-xs font-bold ${state.authMode === 'register' ? 'bg-forest-900 text-gold-400' : 'text-charcoal-700'}">
                     إنشاء حساب جديد
                   </button>
                 </div>
@@ -2551,38 +2157,37 @@
                 <form onsubmit="handleCitizenAuthSubmit(event); return false;" class="space-y-4">
                   ${state.authMode === 'register' ? `
                     <div>
-                      <label class="block text-xs font-bold mb-1">الاسم واللقب الكامل *</label>
-                      <input type="text" id="auth-fullname" required placeholder="الاسم واللقب" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-forest-900" />
+                      <label class="block text-xs font-bold mb-1">الاسم واللقب *</label>
+                      <input type="text" id="auth-fullname" required placeholder="الاسم واللقب" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none" />
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
                         <label class="block text-xs font-bold mb-1">تاريخ الميلاد *</label>
-                        <input type="date" id="auth-birthdate" required class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-forest-900" />
+                        <input type="date" id="auth-birthdate" required class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none" />
                       </div>
                       <div>
                         <label class="block text-xs font-bold mb-1">رقم الهاتف *</label>
-                        <input type="tel" id="auth-phone" required placeholder="05XX XX XX XX" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-forest-900" />
+                        <input type="tel" id="auth-phone" required placeholder="05XX XX XX XX" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none" />
                       </div>
                     </div>
                     <div>
-                      <label class="block text-xs font-bold mb-1">الحي السكني ببلدية العفرون *</label>
-                      <input type="text" id="auth-neighborhood" required placeholder="اسم الحي أو الشارع" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-forest-900" />
+                      <label class="block text-xs font-bold mb-1">الحي السكني بالعفرون *</label>
+                      <input type="text" id="auth-neighborhood" required placeholder="اسم الحي" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none" />
                     </div>
                   ` : ''}
 
                   <div>
                     <label class="block text-xs font-bold mb-1">البريد الإلكتروني *</label>
-                    <input type="email" id="auth-email" required placeholder="citizen@example.com" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-forest-900" />
+                    <input type="email" id="auth-email" required placeholder="citizen@example.com" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none" />
                   </div>
 
                   <div>
                     <label class="block text-xs font-bold mb-1">كلمة المرور *</label>
-                    <input type="password" id="auth-password" required minlength="6" placeholder="••••••" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-forest-900" />
+                    <input type="password" id="auth-password" required minlength="6" placeholder="••••••" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none" />
                   </div>
 
-                  <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-colors flex items-center justify-center gap-2">
-                    <i data-lucide="${state.authMode === 'login' ? 'log-in' : 'user-plus'}" class="w-4 h-4"></i>
-                    <span>${state.authMode === 'login' ? 'دخول إلى فضائي الخاص' : 'إنشاء الحساب والدخول'}</span>
+                  <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md">
+                    ${state.authMode === 'login' ? 'دخول إلى فضائي الخاص' : 'إنشاء الحساب والدخول'}
                   </button>
                 </form>
               </div>
@@ -2591,112 +2196,100 @@
         `;
       }
 
-      const todayStr = new Date().toISOString().split('T')[0];
-      const nextAppointment = state.myAppointments
-        .filter(a => (a.date || '') >= todayStr)
-        .sort((a, b) => (a.date || '').localeCompare(b.date || ''))[0];
-
-      const dayLabelsMap = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-      const allowedDaysText = (state.settings.allowedDates && state.settings.allowedDates.length > 0)
-        ? `التواريخ المحددة: ${state.settings.allowedDates.join(' ، ')}`
-        : `الأيام المسموحة أسبوعياً: ${(state.settings.allowedWeekdays || [0, 2, 4]).map(d => dayLabelsMap[d]).join('، ')}`;
+      // حساب حالة منع الحجز (شهرين)
+      const sixtyDaysAgo = new Date();
+      sixtyDaysAgo.setDate(sixtyDaysAgo.getDate() - 60);
+      const minAllowedApptDate = sixtyDaysAgo.toISOString().split('T')[0];
+      const recentAppt = state.myAppointments.find(a => (a.date || '') >= minAllowedApptDate);
 
       return `
         <section class="w-full px-3 sm:px-8 lg:px-12 py-8 space-y-6 reveal-up">
-          <div class="rounded-3xl bg-forest-900 text-white p-6 flex flex-wrap items-center justify-between gap-4 shadow-lg border border-gold-500/25">
-            <div class="space-y-1">
-              <span class="text-xs text-gold-400 font-bold block">مرحباً بك في فضائك الرقمي الخاص</span>
+          <div class="rounded-3xl bg-forest-900 text-white p-6 flex flex-wrap items-center justify-between gap-4 border border-gold-500/25">
+            <div>
+              <span class="text-xs text-gold-400 font-bold block">فضاء المواطن</span>
               <h1 class="font-displayAr font-extrabold text-2xl sm:text-3xl">${state.userProfile?.fullName || state.user.displayName || state.user.email}</h1>
-              <p class="text-xs text-ivory-200/80 mt-1">الحي: ${state.userProfile?.neighborhood || 'العفرون'} • الهاتف: ${state.userProfile?.phone || 'غير مسجل'} • البريد: ${state.user.email}</p>
+              <p class="text-xs text-ivory-200/80 mt-1">الحي: ${state.userProfile?.neighborhood || 'العفرون'} • الهاتف: ${state.userProfile?.phone || 'غير مسجل'}</p>
             </div>
-            <button type="button" onclick="handleCitizenLogout()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-colors">
-              <i data-lucide="log-out" class="w-4 h-4"></i>
-              <span>تسجيل الخروج</span>
+            <button type="button" onclick="handleCitizenLogout()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
+              تسجيل الخروج
             </button>
-          </div>
-
-          <div class="rounded-3xl bg-gradient-to-l from-sky-800 to-sky-700 text-white p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 shadow-md">
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
-                <i data-lucide="calendar-clock" class="w-6 h-6"></i>
-              </div>
-              <div>
-                <span class="text-xs text-sky-100 font-bold block">موعدك الإداري القادم المحجوز</span>
-                ${nextAppointment ? `
-                  <div class="font-displayAr font-extrabold text-lg sm:text-xl mt-0.5">
-                    يوم ${nextAppointment.date} على الساعة ${nextAppointment.time} — ${nextAppointment.department}
-                  </div>
-                  <span class="text-xs text-sky-100/90">الحالة: ${nextAppointment.status}</span>
-                ` : `
-                  <div class="font-bold text-sm sm:text-base mt-0.5">لا يوجد لديك موعد قادم محجوز حالياً</div>
-                `}
-              </div>
-            </div>
           </div>
 
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="state.citizenTab='bookings'; renderPortal();" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold ${state.citizenTab === 'bookings' ? 'bg-sky-700 text-white shadow-sm' : 'bg-white border border-ivory-200 hover:bg-ivory-100'}">
+            <button type="button" onclick="state.citizenTab='bookings'; renderPortal();" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold ${state.citizenTab === 'bookings' ? 'bg-sky-700 text-white' : 'bg-white border border-ivory-200'}">
               حجز موعد إداري
             </button>
-            <button type="button" onclick="state.citizenTab='complaints'; renderPortal();" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold ${state.citizenTab === 'complaints' ? 'bg-rose-600 text-white shadow-sm' : 'bg-white border border-ivory-200 hover:bg-ivory-100'}">
+            <button type="button" onclick="state.citizenTab='complaints'; renderPortal();" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold ${state.citizenTab === 'complaints' ? 'bg-rose-600 text-white' : 'bg-white border border-ivory-200'}">
               تقديم شكوى رسمية
             </button>
-            <button type="button" onclick="state.citizenTab='history'; renderPortal();" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold ${state.citizenTab === 'history' ? 'bg-forest-900 text-gold-400 shadow-sm' : 'bg-white border border-ivory-200 hover:bg-ivory-100'}">
-              أنشطتي السابقة وردود البلدية (${state.myAppointments.length + state.myComplaints.length + state.myReports.length + state.myJobApplications.length})
+            <button type="button" onclick="state.citizenTab='history'; renderPortal();" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold ${state.citizenTab === 'history' ? 'bg-forest-900 text-gold-400' : 'bg-white border border-ivory-200'}">
+              سجل أنشطتي وردود البلدية (${state.myAppointments.length + state.myComplaints.length + state.myReports.length + state.myJobApplications.length})
             </button>
           </div>
 
           <!-- TAB 1: BOOKINGS -->
           ${state.citizenTab === 'bookings' ? `
-            <form onsubmit="submitCitizenAppointment(event)" class="rounded-3xl bg-white border border-ivory-200 p-6 space-y-4 shadow-sm">
-              <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900">
-                ملاحظة تنظيمية: ${allowedDaysText} (الحد الأقصى للمواعيد الأسبوعية: ${state.settings.weeklyBookingQuota || 15} موعداً).
+            <div class="rounded-3xl bg-white border border-ivory-200 p-6 space-y-6 shadow-sm">
+              <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900 space-y-1">
+                <div>نظام المواعيد: تظهر جميع الأيام بالأحمر، والأيام المحددة فقط من طرف رئيس البلدية تظهر بالأخضر.</div>
+                <div>تنبيه تنظيمي: من تم حجز موعد له بنجاح لا يمكنه حجز موعد جديد إلا بعد انقضاء شهرين (60 يوماً).</div>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div>
-                  <label class="block text-xs font-bold mb-1">اختر تاريخ الموعد *</label>
-                  <input type="date" id="book-date" min="${todayStr}" required class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm" />
+
+              ${recentAppt ? `
+                <div class="p-5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm font-bold leading-relaxed">
+                  ⚠️ لديك موعد مسجل مسبقاً بتاريخ (<strong>${recentAppt.date}</strong>).
+                  وفقاً لتعليمات البلدية، لا يمكنك حجز موعد جديد حتى انقضاء شهرين كاملين من موعدك السابق.
                 </div>
-                <div>
-                  <label class="block text-xs font-bold mb-1">الفترة الزمنية *</label>
-                  <select id="book-time" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm">
-                    <option value="09:00 صباحاً">09:00 صباحاً</option>
-                    <option value="10:30 صباحاً">10:30 صباحاً</option>
-                    <option value="13:30 زوالاً">13:30 زوالاً</option>
-                    <option value="15:00 مساءً">15:00 مساءً</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold mb-1">المصلحة المطلوبة *</label>
-                  <select id="book-dept" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm">
-                    <option value="مكتب رئيس المجلس الشعبي البلدي">مكتب رئيس المجلس الشعبي البلدي</option>
-                    <option value="مصلحة الحالة المدنية والوثائق">مصلحة الحالة المدنية والوثائق</option>
-                    <option value="مديرية العمران ورخص البناء">مديرية العمران ورخص البناء</option>
-                    <option value="مصلحة الشؤون الاجتماعية">مصلحة الشؤون الاجتماعية</option>
-                  </select>
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1">موضوع الموعد *</label>
-                <input type="text" id="book-reason" required placeholder="اذكر باختصار غرض المقابلة الإدارية" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm" />
-              </div>
-              <button type="submit" class="px-6 py-3 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold shadow-sm transition-colors">
-                تأكيد حجز الموعد
-              </button>
-            </form>
+              ` : `
+                <form onsubmit="submitCitizenAppointment(event)" class="space-y-6">
+                  <!-- Interactive Calendar -->
+                  ${renderAppointmentCalendar()}
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold mb-1">الفترة الزمنية *</label>
+                      <select id="book-time" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm">
+                        <option value="09:00 صباحاً">09:00 صباحاً</option>
+                        <option value="10:30 صباحاً">10:30 صباحاً</option>
+                        <option value="13:30 زوالاً">13:30 زوالاً</option>
+                        <option value="15:00 مساءً">15:00 مساءً</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold mb-1">المصلحة المطلوبة *</label>
+                      <select id="book-dept" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm">
+                        <option value="مكتب رئيس المجلس الشعبي البلدي">مكتب رئيس المجلس الشعبي البلدي</option>
+                        <option value="مصلحة الحالة المدنية والوثائق">مصلحة الحالة المدنية والوثائق</option>
+                        <option value="مديرية العمران ورخص البناء">مديرية العمران ورخص البناء</option>
+                        <option value="مصلحة الشؤون الاجتماعية">مصلحة الشؤون الاجتماعية</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold mb-1">موضوع الموعد والغرض منه *</label>
+                    <input type="text" id="book-reason" required placeholder="اذكر سبب المقابلة باختصار..." class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm" />
+                  </div>
+
+                  <button type="submit" class="px-8 py-3.5 rounded-2xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm">
+                    تأكيد حجز الموعد المختار
+                  </button>
+                </form>
+              `}
+            </div>
           ` : ''}
 
           <!-- TAB 2: COMPLAINTS -->
           ${state.citizenTab === 'complaints' ? `
             <form onsubmit="submitCitizenComplaint(event)" class="rounded-3xl bg-white border border-ivory-200 p-6 space-y-4 shadow-sm">
               <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-800">
-                تنبيه تنظيمي: يُسمح لكل مواطن بتسجيل شكوى واحدة فقط في كل مجال بلدي لضمان معالجة عادلة وسريعة.
+                تنبيه تنظيمي: يُسمح بتقديم شكوى واحدة فقط كل شهر (30 يوماً).
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-bold mb-1">المجال المختص بالشكوى *</label>
+                  <label class="block text-xs font-bold mb-1">القطاع المعني بالشكوى *</label>
                   <select id="comp-sector" class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm">
-                    ${state.sectors.map(s => `<option value="${s.slug}|${s.titleAr}">${s.titleAr}</option>`).join('')}
+                    ${state.sectors.length > 0 ? state.sectors.map(s => `<option value="${s.slug}|${s.titleAr}">${s.titleAr}</option>`).join('') : '<option value="general|العامة">المصالح العامة للبلدية</option>'}
                   </select>
                 </div>
                 <div>
@@ -2705,17 +2298,17 @@
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-bold mb-1">إرفاق صورة توضيحية (تُضغط تلقائياً لتقليل الحجم)</label>
+                <label class="block text-xs font-bold mb-1">إرفاق صورة (اختياري - تُضغط تلقائياً)</label>
                 <input type="file" accept="image/*" onchange="handleComplaintImageChange(this)" class="w-full px-3 py-2.5 rounded-xl bg-ivory-50 border border-ivory-300 text-xs" />
                 <p id="complaint-image-status" class="text-xs font-bold text-emerald-700 mt-1"></p>
-                <img id="complaint-image-preview" src="" alt="معاينة الصورة" class="hidden mt-2 h-36 rounded-xl border border-ivory-300 object-cover" />
+                <img id="complaint-image-preview" src="" alt="معاينة" class="hidden mt-2 h-36 rounded-xl border border-ivory-300 object-cover" />
               </div>
               <div>
-                <label class="block text-xs font-bold mb-1">نص الشكوى والتفاصيل *</label>
-                <textarea id="comp-body" rows="4" required placeholder="اكتب تفاصيل شكواك بوضوح..." class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm"></textarea>
+                <label class="block text-xs font-bold mb-1">نص الشكوى بالتفصيل *</label>
+                <textarea id="comp-body" rows="4" required placeholder="اكتب شكواك بوضوح..." class="w-full px-4 py-3 rounded-xl bg-ivory-50 border border-ivory-300 text-sm"></textarea>
               </div>
-              <button type="submit" class="px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm transition-colors">
-                إرسال الشكوى الرسمية
+              <button type="submit" class="px-7 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">
+                إرسال الشكوى
               </button>
             </form>
           ` : ''}
@@ -2725,11 +2318,11 @@
             <div class="space-y-4">
               <div class="rounded-3xl bg-white border border-ivory-200 p-6 space-y-3 shadow-sm">
                 <h3 class="font-displayAr font-bold text-base text-sky-800">مواعيدي المحجوزة (${state.myAppointments.length})</h3>
-                ${state.myAppointments.length === 0 ? `<p class="text-xs text-charcoal-500">لا توجد مواعيد مسجلة.</p>` : state.myAppointments.map(a => `
+                ${state.myAppointments.length === 0 ? `<p class="text-xs text-charcoal-500">لا توجد مواعيد سابقة مسجلة.</p>` : state.myAppointments.map(a => `
                   <div class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 text-xs sm:text-sm space-y-1">
-                    <div class="font-bold text-forest-900">${a.department} — ${a.date} (${a.time})</div>
+                    <div class="font-bold text-forest-900">${a.department} — يوم ${a.date} (${a.time})</div>
                     <div>الحالة: <strong class="text-sky-700">${a.status}</strong></div>
-                    ${a.adminReply ? `<div class="p-2.5 rounded-xl bg-white border border-ivory-200 text-xs"><strong>رد الإدارة:</strong> ${a.adminReply}</div>` : ''}
+                    ${a.adminReply ? `<div class="p-2.5 rounded-xl bg-white border border-ivory-200 text-xs mt-1"><strong>رد الإدارة:</strong> ${a.adminReply}</div>` : ''}
                   </div>
                 `).join('')}
               </div>
@@ -2737,11 +2330,11 @@
               <div class="rounded-3xl bg-white border border-ivory-200 p-6 space-y-3 shadow-sm">
                 <h3 class="font-displayAr font-bold text-base text-rose-700">شكاواي المسجلة (${state.myComplaints.length})</h3>
                 ${state.myComplaints.length === 0 ? `<p class="text-xs text-charcoal-500">لا توجد شكاوى مسجلة.</p>` : state.myComplaints.map(c => `
-                  <div class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 text-xs sm:text-sm space-y-1.5">
-                    <div class="font-bold text-forest-900">[${c.department}] ${c.subject}</div>
+                  <div class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 text-xs sm:text-sm space-y-1">
+                    <div class="font-bold text-forest-900">[${c.department}] ${c.subject} (${c.date})</div>
                     <p class="text-xs text-charcoal-600">${c.body}</p>
                     <div>الحالة: <strong class="text-rose-600">${c.status}</strong></div>
-                    ${c.adminReply ? `<div class="p-2.5 rounded-xl bg-white border border-ivory-200 text-xs"><strong>رد البلدية:</strong> ${c.adminReply}</div>` : ''}
+                    ${c.adminReply ? `<div class="p-2.5 rounded-xl bg-white border border-ivory-200 text-xs mt-1"><strong>رد البلدية:</strong> ${c.adminReply}</div>` : ''}
                   </div>
                 `).join('')}
               </div>
@@ -2750,20 +2343,20 @@
                 <h3 class="font-displayAr font-bold text-base text-forest-900">تبليغاتي الحضرية (${state.myReports.length})</h3>
                 ${state.myReports.length === 0 ? `<p class="text-xs text-charcoal-500">لا توجد تبليغات مسجلة.</p>` : state.myReports.map(r => `
                   <div class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 text-xs sm:text-sm space-y-1">
-                    <div class="font-bold">${r.type} — ${r.location}</div>
+                    <div class="font-bold">${r.type} — ${r.location} (${r.date})</div>
                     <div>الحالة: <strong class="text-emerald-700">${r.status}</strong></div>
-                    ${r.adminReply ? `<div class="p-2.5 rounded-xl bg-white border border-ivory-200 text-xs"><strong>رد المصلحة التقنية:</strong> ${r.adminReply}</div>` : ''}
+                    ${r.adminReply ? `<div class="p-2.5 rounded-xl bg-white border border-ivory-200 text-xs mt-1"><strong>رد المصلحة التقنية:</strong> ${r.adminReply}</div>` : ''}
                   </div>
                 `).join('')}
               </div>
 
               <div class="rounded-3xl bg-white border border-ivory-200 p-6 space-y-3 shadow-sm">
                 <h3 class="font-displayAr font-bold text-base text-emerald-800">ملفات الترشح للتوظيف (${state.myJobApplications.length})</h3>
-                ${state.myJobApplications.length === 0 ? `<p class="text-xs text-charcoal-500">لم تقم بإيداع أي ملف ترشح بعد.</p>` : state.myJobApplications.map(j => `
+                ${state.myJobApplications.length === 0 ? `<p class="text-xs text-charcoal-500">لا توجد ملفات ترشح مودعة.</p>` : state.myJobApplications.map(j => `
                   <div class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 text-xs sm:text-sm space-y-1">
                     <div class="font-bold">${j.jobTitle} (${j.cvFileName})</div>
                     <div>الحالة: <strong class="text-emerald-700">${j.status}</strong></div>
-                    ${j.adminReply ? `<div class="p-2.5 rounded-xl bg-white border border-ivory-200 text-xs"><strong>رد لجنة التوظيف:</strong> ${j.adminReply}</div>` : ''}
+                    ${j.adminReply ? `<div class="p-2.5 rounded-xl bg-white border border-ivory-200 text-xs mt-1"><strong>رد لجنة التوظيف:</strong> ${j.adminReply}</div>` : ''}
                   </div>
                 `).join('')}
               </div>
@@ -2773,59 +2366,50 @@
       `;
     }
 
-    // =========================================================================
     // FOOTER
-    // =========================================================================
     function renderFooter() {
       return `
         <footer class="w-full bg-forest-950 text-ivory-200 border-t border-gold-500/25 px-4 sm:px-8 lg:px-12 py-10 mt-auto">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-xs">
             <div class="space-y-3">
               <div class="flex items-center gap-3">
-                <img src="${state.settings.logoUrl}" alt="شعار بلدية العفرون" class="w-12 h-12 rounded-2xl object-contain bg-white/10 p-1" />
-                <div>
-                  <h3 class="font-displayAr font-black text-xl text-white">بلدية العفرون</h3>
-                  <span class="text-xs font-bold text-gold-400">من الشعب وإلى الشعب</span>
-                </div>
+                <img src="${state.settings.logoUrl}" alt="شعار البلدية" class="w-10 h-10 object-contain bg-white/10 rounded-xl p-1" />
+                <h3 class="font-displayAr font-black text-lg text-white">بلدية العفرون</h3>
               </div>
-              <p class="text-xs text-ivory-200/75 leading-relaxed">
-                البوابة الرقمية الرسمية للمجلس الشعبي البلدي لبلدية العفرون — ولاية البليدة. خدمات إدارية شفافة ومرافقة دائمة للمواطن.
+              <p class="text-ivory-200/70 leading-relaxed">
+                البوابة الرقمية الرسمية للمجلس الشعبي البلدي لبلدية العفرون — ولاية البليدة.
               </p>
             </div>
-
-            <div class="space-y-2.5 text-xs">
-              <h4 class="font-displayAr font-bold text-sm text-gold-400">روابط سريعة</h4>
+            <div class="space-y-2">
+              <h4 class="font-bold text-sm text-gold-400">روابط المنصة</h4>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="navigateTo('/news')" class="text-right hover:text-gold-400">الأخبار والبيانات</button>
-                <button type="button" onclick="navigateTo('/sectors')" class="text-right hover:text-gold-400">المجالات البلدية</button>
+                <button type="button" onclick="navigateTo('/news')" class="text-right hover:text-gold-400">الأخبار</button>
+                <button type="button" onclick="navigateTo('/sectors')" class="text-right hover:text-gold-400">المجالات</button>
                 <button type="button" onclick="navigateTo('/report')" class="text-right hover:text-gold-400">التبليغ الحضري</button>
                 <button type="button" onclick="navigateTo('/jobs')" class="text-right hover:text-gold-400">عروض التوظيف</button>
-                <button type="button" onclick="navigateTo('/suggestions')" class="text-right hover:text-gold-400">اقتراحات المواطنين</button>
+                <button type="button" onclick="navigateTo('/suggestions')" class="text-right hover:text-gold-400">الاقتراحات</button>
                 <button type="button" onclick="navigateTo('/citizen')" class="text-right hover:text-gold-400">فضاء المواطن</button>
               </div>
             </div>
-
-            <div class="space-y-2 text-xs">
-              <h4 class="font-displayAr font-bold text-sm text-gold-400">معلومات التواصل والاستقبال</h4>
+            <div class="space-y-2">
+              <h4 class="font-bold text-sm text-gold-400">التواصل والاستقبال</h4>
               <div><strong>العنوان:</strong> ${state.settings.contactAddress}</div>
               <div><strong>الهاتف:</strong> ${state.settings.contactPhone}</div>
-              <div><strong>البريد الرسمي:</strong> ${state.settings.contactEmail}</div>
-              <div><strong>أوقات العمل:</strong> ${state.settings.workingHours}</div>
+              <div><strong>البريد:</strong> ${state.settings.contactEmail}</div>
+              <div><strong>ساعات العمل:</strong> ${state.settings.workingHours}</div>
             </div>
           </div>
-
-          <div class="mt-8 pt-5 border-t border-white/10 text-center text-xs text-ivory-200/60">
+          <div class="mt-8 pt-4 border-t border-white/10 text-center text-xs text-ivory-200/60">
             جميع الحقوق محفوظة © ${new Date().getFullYear()} بلدية العفرون — البوابة الرقمية الرسمية
           </div>
         </footer>
       `;
     }
 
-    // Expose globals for inline handlers
+    // Launch Application
     window.state = state;
     window.renderPortal = renderPortal;
 
-    // Boot Application
     renderPortal();
     initRealtimeFirestoreSync();
   </script>
